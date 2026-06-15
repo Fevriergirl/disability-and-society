@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>Disability &amp; Society — A Data Storytelling Series</title>
+<style>
+/* ─── Design System Tokens ─────────────────────────────────────────────────── */
+:root {
+  --coral: #e8685a;
+  --charcoal: #2e2e3a;
+  --dark: #1c1c2e;
+  --body-text: #3d3d4a;
+  --muted: #8a8a99;
+  --fig-bg: #f5f0ee;
+  --border: #e5dedd;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { margin: 0; background: #fff; font-family: 'Inter', sans-serif; }
+a { color: inherit; text-decoration: none; }
+
+/* ─── Masthead ──────────────────────────────────────────────────────────────── */
+.site-masthead {
+  position: sticky; top: 0; z-index: 300;
+  background: var(--charcoal); color: #fff;
+  display: flex; align-items: center; gap: 14px;
+  padding: 8px 48px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+}
+.mast-badge {
+  background: var(--coral); color: #fff;
+  width: 30px; height: 30px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 900; flex-shrink: 0;
+}
+.mast-rule { width: 1px; height: 18px; background: rgba(255,255,255,0.25); }
+.mast-wordmark { flex: 1; }
+.mast-sub { font-size: 10px; opacity: 0.55; letter-spacing: 0.08em; }
+
+/* ─── Pill Nav ──────────────────────────────────────────────────────────────── */
+.team-pill-nav {
+  background: var(--dark); padding: 0 48px; height: 40px;
+  display: flex; align-items: center; gap: 8px; overflow-x: auto;
+  position: sticky; top: 46px; z-index: 299;
+}
+.pill-label {
+  font-family: 'Montserrat', sans-serif; font-size: 9px;
+  color: rgba(255,255,255,0.4); letter-spacing: 0.12em; text-transform: uppercase;
+  white-space: nowrap; margin-right: 4px;
+}
+a.pill {
+  font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 700;
+  padding: 4px 14px; border-radius: 20px; white-space: nowrap;
+  letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none;
+}
+a.pill.active { background: var(--coral); color: #fff; }
+a.pill.inactive { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.65); }
+a.pill.inactive:hover { background: rgba(255,255,255,0.18); color: #fff; }
+
+/* ─── Cover Hero ────────────────────────────────────────────────────────────── */
+.cover-hero {
+  background: var(--dark);
+  padding: 72px 56px 64px;
+  position: relative; overflow: hidden;
+}
+.cover-hero::before {
+  content: 'D&S';
+  position: absolute;
+  font-family: 'Montserrat', sans-serif; font-size: 300px; font-weight: 900;
+  color: rgba(255,255,255,0.025);
+  top: -40px; right: -30px; line-height: 1; letter-spacing: -0.05em;
+  pointer-events: none; user-select: none;
+}
+.cover-kicker {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--coral); margin-bottom: 22px; display: block;
+}
+.cover-wordmark {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 80px; font-weight: 900; text-transform: uppercase;
+  line-height: 0.88; color: #fff; letter-spacing: -0.025em;
+  margin-bottom: 28px;
+}
+.cover-wordmark .amp { color: var(--coral); }
+.cover-rule { width: 56px; height: 3px; background: var(--coral); margin-bottom: 28px; }
+.cover-sub {
+  font-family: 'Inter', sans-serif; font-weight: 300;
+  font-size: 17px; color: rgba(255,255,255,0.58);
+  line-height: 1.65; max-width: 540px; margin-bottom: 36px;
+}
+.cover-meta { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.cover-meta-item {
+  font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.32);
+}
+.cover-meta-sep { color: var(--coral); font-size: 10px; }
+
+/* ─── Articles Band ─────────────────────────────────────────────────────────── */
+.articles-band {
+  border-top: 3px solid var(--coral);
+  background: var(--fig-bg);
+  padding-bottom: 2px;
+}
+.articles-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2px;
+}
+
+/* ─── Article Card ──────────────────────────────────────────────────────────── */
+.article-card {
+  grid-column: span 2;
+  background: #fff;
+  display: flex; flex-direction: column;
+  text-decoration: none; color: inherit;
+  position: relative;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.article-card:nth-child(4),
+.article-card:nth-child(5) { grid-column: span 3; }
+.article-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.12); z-index: 2; }
+
+.card-image {
+  height: 200px; overflow: hidden; flex-shrink: 0;
+  background: var(--charcoal);
+}
+.card-image img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;
+  transition: transform 0.35s ease;
+}
+.article-card:hover .card-image img { transform: scale(1.04); }
+
+.card-body { padding: 24px 26px 26px; display: flex; flex-direction: column; flex: 1; }
+.card-eyebrow {
+  font-family: 'Montserrat', sans-serif; font-size: 9px; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--coral);
+  margin-bottom: 10px; display: block;
+}
+.card-title {
+  font-family: 'Montserrat', sans-serif; font-size: 21px; font-weight: 900;
+  line-height: 1.05; text-transform: uppercase; color: var(--charcoal);
+  margin-bottom: 12px;
+}
+.card-title .coral { color: var(--coral); }
+.card-tagline {
+  font-family: 'Inter', sans-serif; font-size: 13px; color: var(--muted);
+  line-height: 1.65; margin-bottom: 20px; flex: 1;
+}
+.card-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: auto; padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.card-author {
+  font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--charcoal);
+}
+.card-cta {
+  font-family: 'Montserrat', sans-serif; font-size: 9px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--coral);
+}
+.card-cta::after { content: ' →'; }
+
+/* ─── About Section ─────────────────────────────────────────────────────────── */
+.about-head {
+  background: var(--charcoal); display: flex; align-items: center; gap: 20px;
+  padding: 18px 56px;
+}
+.about-badge {
+  background: var(--coral); color: #fff; width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 14px; flex-shrink: 0;
+}
+.about-title {
+  font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 20px;
+  letter-spacing: 0.05em; text-transform: uppercase; color: #fff;
+}
+.about-body {
+  padding: 56px;
+  background: #fff;
+}
+.about-lead {
+  font-family: 'Inter', sans-serif; font-size: 19px; font-weight: 300;
+  line-height: 1.75; color: var(--body-text);
+  margin-bottom: 36px; padding-bottom: 36px;
+  border-bottom: 2px solid var(--border);
+  max-width: 820px;
+}
+.about-body p {
+  font-family: 'Inter', sans-serif; font-size: 15px;
+  line-height: 1.85; color: var(--body-text);
+  margin: 0 0 22px; max-width: 820px;
+}
+.about-body p:last-child { margin-bottom: 0; }
+
+/* ─── Footer ────────────────────────────────────────────────────────────────── */
+.article-footer { background: var(--charcoal); padding: 36px 56px; }
+.article-footer p {
+  font-family: 'Inter', sans-serif; font-size: 12px;
+  color: rgba(255,255,255,0.45); line-height: 1.75; margin: 0 0 6px;
+}
+.article-footer p:last-child { margin-bottom: 0; }
+.footer-cite-label {
+  font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--coral);
+  margin-bottom: 14px; display: block;
+}
+.footer-course { color: rgba(255,255,255,0.28) !important; margin-top: 16px; font-size: 11px !important; }
+</style>
+</head>
+<body>
+
+<!-- ─── MASTHEAD ─────────────────────────────────────────────────────────────── -->
+<header class="site-masthead">
+  <span class="mast-badge">&#9670;</span>
+  <span class="mast-rule"></span>
+  <span class="mast-wordmark">DISABILITY &amp; SOCIETY</span>
+  <span class="mast-rule"></span>
+  <span class="mast-sub">RIIPEN &times; DATASTAM &nbsp;&middot;&nbsp; LEADERSHIP 2026</span>
+</header>
+
+<!-- ─── PILL NAV ─────────────────────────────────────────────────────────────── -->
+<nav class="team-pill-nav">
+  <span class="pill-label">Articles:</span>
+  <a href="Christeen_Article_Preview.html" class="pill inactive">Christeen Amburgey</a>
+  <a href="katie-bevilacqua-data-story.html" class="pill inactive">Katie Bevilacqua</a>
+  <a href="Adam_Haner.html" class="pill inactive">Adam Haner</a>
+  <a href="Tahlia James_Accessibility.html" class="pill inactive">Tahlia James</a>
+  <a href="david-lippman-data-story.html" class="pill inactive">David Lippman</a>
+</nav>
+
+<!-- ─── COVER HERO ────────────────────────────────────────────────────────────── -->
+<section class="cover-hero">
+  <span class="cover-kicker">Riipen &times; Datastam &nbsp;&middot;&nbsp; Leadership 2026 &nbsp;&middot;&nbsp; Data Storytelling Final Project</span>
+  <h1 class="cover-wordmark">DISABILITY<br><span class="amp">&amp;</span><br>SOCIETY</h1>
+  <div class="cover-rule"></div>
+  <p class="cover-sub">Five data stories on disability in America and beyond — produced by a graduate leadership cohort in partnership with Datastam.</p>
+  <div class="cover-meta">
+    <span class="cover-meta-item">Five Authors</span>
+    <span class="cover-meta-sep">&middot;</span>
+    <span class="cover-meta-item">Five Articles</span>
+    <span class="cover-meta-sep">&middot;</span>
+    <span class="cover-meta-item">One Series</span>
+    <span class="cover-meta-sep">&middot;</span>
+    <span class="cover-meta-item">June 2026</span>
+  </div>
+</section>
+
+<!-- ─── ARTICLE GRID ──────────────────────────────────────────────────────────── -->
+<div class="articles-band">
+  <div class="articles-grid">
+
+    <!-- Christeen Amburgey -->
+    <a href="Christeen_Article_Preview.html" class="article-card">
+      <div class="card-image">
+        <img src="assets/christeen_hero_image.jpeg" alt="Access Is Not The Same As Inclusion">
+      </div>
+      <div class="card-body">
+        <span class="card-eyebrow">Education &amp; Disability</span>
+        <div class="card-title">Access Is Not <span class="coral">The Same As</span> Inclusion</div>
+        <p class="card-tagline">Why education data must tell the story of friction, not just compliance.</p>
+        <div class="card-footer">
+          <span class="card-author">Christeen Amburgey</span>
+          <span class="card-cta">Read Article</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Katie Bevilacqua -->
+    <a href="katie-bevilacqua-data-story.html" class="article-card">
+      <div class="card-image">
+        <img src="assets/katie_hero_image.jpeg" alt="Understanding the Needs of a Disabled Workforce">
+      </div>
+      <div class="card-body">
+        <span class="card-eyebrow">Employment &amp; Policy</span>
+        <div class="card-title"><span class="coral">Disabled</span> Workforce</div>
+        <p class="card-tagline">Setting the foundation for solutions and positive downstream impacts — an evidence-based look at Canada's growing disability employment gap.</p>
+        <div class="card-footer">
+          <span class="card-author">Katie Bevilacqua</span>
+          <span class="card-cta">Read Article</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Adam Haner -->
+    <a href="Adam_Haner.html" class="article-card">
+      <div class="card-image">
+        <img src="assets/adam_hero_image.jpeg" alt="Meet Your Neighbors">
+      </div>
+      <div class="card-body">
+        <span class="card-eyebrow">Before You Vote</span>
+        <div class="card-title">Meet Your <span class="coral">Neighbors</span></div>
+        <p class="card-tagline">What a decade of Census data says about who's disabled in America today — and why it belongs on your ballot.</p>
+        <div class="card-footer">
+          <span class="card-author">Adam Haner</span>
+          <span class="card-cta">Read Article</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Tahlia James (wide — spans 3 cols) -->
+    <a href="Tahlia James_Accessibility.html" class="article-card">
+      <div class="card-image">
+        <img src="assets/tahlia_hero_image.jpeg" alt="Accessibility Went From Optional to Essential">
+      </div>
+      <div class="card-body">
+        <span class="card-eyebrow">Digital Accessibility</span>
+        <div class="card-title">Accessibility Went From <span class="coral">Optional</span> to Essential</div>
+        <p class="card-tagline">How data reveals the growing urgency of digital accessibility — and why it matters for users, designers, and the workforce of tomorrow.</p>
+        <div class="card-footer">
+          <span class="card-author">Tahlia D. James</span>
+          <span class="card-cta">Read Article</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- David Lippman (wide — spans 3 cols) -->
+    <a href="david-lippman-data-story.html" class="article-card">
+      <div class="card-image">
+        <img src="assets/david_hero_image.jpeg" alt="The Cost of Caring">
+      </div>
+      <div class="card-body">
+        <span class="card-eyebrow">End-of-Life Care Crisis</span>
+        <div class="card-title">The <span class="coral">Cost</span> of Caring</div>
+        <p class="card-tagline">As Baby Boomers age and immigration policy tightens, who will be there to care for America's dying?</p>
+        <div class="card-footer">
+          <span class="card-author">David Lippman</span>
+          <span class="card-cta">Read Article</span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<!-- ─── ABOUT THIS PROJECT ────────────────────────────────────────────────────── -->
+<div class="about-head">
+  <div class="about-badge">&#9670;</div>
+  <div class="about-title">About This Project</div>
+</div>
+<div class="about-body">
+  <p class="about-lead">This final project was developed in partnership with Datastam and centered on the professional practice of data storytelling: transforming credible data into clear, ethical, audience-centered narratives.</p>
+  <p>The project required our team to move beyond simply locating datasets or summarizing statistics. Our work focused on interpreting data responsibly, identifying a meaningful story within the evidence, and presenting that story in a way that would be useful to readers who may not have technical expertise.</p>
+  <p>The final deliverable brings together individual data articles created by each team member. While each article focuses on a different topic, the combined project reflects a shared purpose: to demonstrate how data can be used to clarify complex issues, support informed understanding, and communicate patterns without oversimplifying the people or systems represented by the data. This structure allowed the team to explore a range of issue areas while maintaining common standards for source quality, visual clarity, ethical interpretation, and audience accessibility.</p>
+  <p>Datastam's emphasis on making data more understandable and actionable shaped how we approached the assignment. We treated the audience as an important design consideration from the beginning, not as an afterthought. For each article, we considered what readers would need to know before interpreting the data, what context would help them understand the issue, and how charts or visuals could support the narrative rather than simply decorate the page. The goal was to create data stories that were readable, focused, and useful.</p>
+  <p>A key part of the project was narrowing broad topics into manageable, evidence-based stories. Many of the issues addressed in the final deliverable are large, complex, and affected by historical, social, economic, or institutional factors. A responsible data article cannot explain every dimension of those issues in a short format. Because of that, the team worked to identify focused angles that could be supported by available data. This helped prevent the articles from becoming too broad, too descriptive, or too dependent on unsupported claims.</p>
+  <p>Feedback integration was one of the most important parts of the revision process. Feedback from the instructor, Datastam, peers, and earlier draft review helped the team strengthen both the structure and substance of the final articles. In response to feedback, we refined article focus, clarified main claims, improved transitions between evidence and interpretation, and strengthened the relationship between visuals and written explanation. The revision process helped move the project from a collection of topic summaries toward a more cohesive set of data stories.</p>
+  <p>The team also used feedback to evaluate whether each article was serving the reader effectively. In several cases, feedback pushed us to add more context before presenting data, explain visuals more clearly, or make the central takeaway easier to identify. This was important because a data story should not require the reader to infer the significance of a chart or statistic on their own. The article should guide the reader through the evidence, explain why it matters, and remain transparent about what the data can and cannot prove.</p>
+  <p>Data quality was a central concern throughout the project. Before relying on a dataset or source, the team considered whether it was credible, relevant, current enough for the topic, and appropriate for the claim being made. We also considered what each dataset measured, what it did not measure, which populations or time periods were included, and what limitations might affect interpretation. This was especially important because data can appear authoritative even when it is incomplete, outdated, or too narrow to support broad conclusions.</p>
+  <p>Our team recognized that data quality is not only a technical issue, but also an ethical one. A chart or statistic can shape how readers understand a problem, assign responsibility, or perceive a group of people. Because of this, we worked to avoid overclaiming, implying causation where the data only showed association, or presenting incomplete data as if it represented the full reality of an issue. When the data showed a pattern but did not fully explain why that pattern existed, the writing needed to make that distinction clear.</p>
+  <p>Ethical storytelling was especially important because many of the topics in the final project involved people, communities, education, public systems, or social outcomes. The team aimed to avoid deficit-based framing, stereotypes, unsupported assumptions, and language that could unintentionally reduce people to data points. Instead, we focused on using data to illuminate conditions, patterns, and barriers while maintaining respect for the people represented in the evidence. This approach helped ensure that the articles were not only accurate, but fair and responsible.</p>
+  <p>Accessibility also shaped the project's ethical approach. Because the purpose of data storytelling is to make information more understandable, the team considered how writing style, organization, and visual design affect comprehension. We aimed to use plain but professional language, clear headings, readable visuals, and explanations that connected data to meaning. This was particularly important for a client-facing deliverable because the final project needed to communicate effectively beyond the classroom.</p>
+  <p>Datastam feedback and tool-based review helped the team think more critically about whether the articles worked as data stories. Datastam-related feedback encouraged us to pay attention to audience fit, clarity of the main point, usefulness of visualizations, and whether the narrative made the data easier to understand. The team treated this feedback as part of a professional revision process rather than as a checklist. Suggestions were incorporated when they improved clarity, strengthened the evidence-to-claim connection, or made the article more accessible to readers. When a suggestion did not align with the article's purpose or was not supported by the available data, it was revised or set aside.</p>
+  <p>The final combined project reflects the team's effort to apply data storytelling as a professional communication practice. The work required analytical judgment, ethical awareness, audience analysis, visual communication, and revision based on feedback. Each article contributes to the larger goal of helping readers understand an issue through evidence while also recognizing the limits of that evidence. As a result, the final deliverable is not simply a set of separate student papers. It is a coordinated collection of data stories designed to support clearer, more responsible public understanding.</p>
+</div>
+
+<!-- ─── FOOTER ────────────────────────────────────────────────────────────────── -->
+<footer class="article-footer">
+  <span class="footer-cite-label">The Series</span>
+  <p>Christeen Amburgey &nbsp;&middot;&nbsp; "Access Is Not The Same As Inclusion"</p>
+  <p>Katie Bevilacqua &nbsp;&middot;&nbsp; "Understanding the Needs of a Disabled Workforce"</p>
+  <p>Adam Haner &nbsp;&middot;&nbsp; "Meet Your Neighbors"</p>
+  <p>Tahlia D. James &nbsp;&middot;&nbsp; "Accessibility Went From Optional to Essential"</p>
+  <p>David Lippman &nbsp;&middot;&nbsp; "The Cost of Caring"</p>
+  <p class="footer-course">Leadership &amp; Data Storytelling &nbsp;&middot;&nbsp; Riipen / Datastam &nbsp;&middot;&nbsp; 2026</p>
+</footer>
+
+</body>
+</html>

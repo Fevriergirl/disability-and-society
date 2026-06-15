@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>The Cost of Caring — David Lippman</title>
+<style>
+/* ─── Design System Tokens ─────────────────────────────────────────────────── */
+:root {
+  --coral: #e8685a;
+  --charcoal: #2e2e3a;
+  --dark: #1c1c2e;
+  --body-text: #3d3d4a;
+  --muted: #8a8a99;
+  --fig-bg: #f5f0ee;
+  --border: #e5dedd;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { margin: 0; background: #fff; font-family: 'Inter', sans-serif; }
+a { color: inherit; text-decoration: none; }
+
+/* ─── 1. Site Masthead ──────────────────────────────────────────────────────── */
+.site-masthead {
+  position: sticky;
+  top: 0;
+  z-index: 300;
+  background: #2e2e3a;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 48px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.site-masthead .mast-badge {
+  background: #e8685a;
+  color: #fff;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+.site-masthead .mast-rule {
+  width: 1px;
+  height: 18px;
+  background: rgba(255,255,255,0.25);
+}
+.site-masthead .mast-wordmark { flex: 1; }
+.site-masthead .mast-sub {
+  font-size: 10px;
+  opacity: 0.55;
+  letter-spacing: 0.08em;
+}
+
+/* ─── 2. Series Pill Nav ────────────────────────────────────────────────────── */
+.team-pill-nav {
+  background: #1c1c2e;
+  padding: 0 48px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  position: sticky;
+  top: 46px;
+  z-index: 299;
+}
+.team-pill-nav .pill-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  margin-right: 4px;
+}
+.team-pill-nav a.pill {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.team-pill-nav a.pill.active {
+  background: #e8685a;
+  color: #fff;
+}
+.team-pill-nav a.pill.inactive {
+  background: rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.65);
+}
+.team-pill-nav a.pill.inactive:hover {
+  background: rgba(255,255,255,0.18);
+  color: #fff;
+}
+
+/* ─── Hero ──────────────────────────────────────────────────────────────────── */
+.hero-grid { display: grid; grid-template-columns: 58fr 42fr; min-height: 300px; }
+.hero-left { padding: 48px 56px; background: #fff; display: flex; flex-direction: column; justify-content: flex-end; }
+.hero-eyebrow { font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--charcoal); display: block; margin-bottom: 6px; }
+.hero-hed { font-family: 'Montserrat', sans-serif; font-size: 52px; font-weight: 900; text-transform: uppercase; line-height: 0.95; color: var(--charcoal); margin: 0 0 4px; }
+.hero-hed .coral { color: var(--coral); }
+.hero-tagline { font-family: 'Inter', sans-serif; font-size: 15px; color: var(--muted); line-height: 1.65; margin: 14px 0 18px; max-width: 480px; }
+.author-row { display: flex; align-items: center; gap: 12px; }
+.author-avatar { width: 40px; height: 40px; border-radius: 50%; background: #c8c8c8; border: 2px solid var(--coral); flex-shrink: 0; }
+.author-name { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; color: var(--charcoal); display: block; }
+.author-meta { font-family: 'Inter', sans-serif; font-size: 11px; color: var(--muted); display: block; }
+.hero-photo { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+
+/* ─── 3-col intro ───────────────────────────────────────────────────────────── */
+.intro-cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 36px; padding: 44px 56px; border-top: 2px solid var(--border); background: #fff; }
+.intro-p { font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.8; color: var(--body-text); margin: 0; }
+.intro-pull { padding: 0 24px; border-left: 3px solid var(--coral); border-right: 3px solid var(--coral); display: flex; flex-direction: column; justify-content: center; }
+.open-q { font-family: Georgia, serif; font-size: 40px; line-height: 0.7; color: var(--coral); display: block; margin-bottom: 8px; }
+.close-q { font-family: Georgia, serif; font-size: 40px; line-height: 1.2; color: var(--coral); display: block; margin-top: 6px; text-align: right; }
+.intro-pull blockquote { font-family: 'Inter', sans-serif; font-size: 16px; font-style: italic; font-weight: 600; line-height: 1.5; color: var(--charcoal); margin: 0 0 8px; }
+.intro-pull cite { font-family: 'Inter', sans-serif; font-size: 12px; color: var(--muted); font-style: normal; display: block; }
+
+/* ─── Full-width figure ─────────────────────────────────────────────────────── */
+.fig-band { background: var(--fig-bg); padding: 40px 56px; }
+.fig-band figure { margin: 0; }
+.fig-band img { width: 100%; border-radius: 4px; display: block; }
+.fig-band figcaption { font-family: 'Inter', sans-serif; font-size: 12px; color: var(--muted); margin-top: 12px; line-height: 1.5; }
+
+/* ─── Section header ────────────────────────────────────────────────────────── */
+.sec-head { background: var(--charcoal); display: flex; align-items: center; gap: 20px; padding: 18px 56px; }
+.sec-badge { background: var(--coral); color: #fff; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 16px; flex-shrink: 0; }
+.sec-title { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 20px; letter-spacing: 0.05em; text-transform: uppercase; color: #fff; }
+
+/* ─── Section body ──────────────────────────────────────────────────────────── */
+.sec-body { padding: 44px 56px; background: #fff; }
+.sec-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.sec-text p { font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.8; color: var(--body-text); margin: 0 0 18px; }
+.sec-text p:last-child { margin-bottom: 0; }
+.pull-block { background: #f7eeeb; border-left: 4px solid var(--coral); padding: 18px 22px; border-radius: 0 4px 4px 0; margin: 20px 0; }
+.pull-block p { font-family: 'Inter', sans-serif; font-size: 15px; font-style: italic; font-weight: 600; color: var(--charcoal); line-height: 1.5; margin: 0; }
+.fig-col { background: var(--fig-bg); border-radius: 6px; padding: 20px; }
+.fig-col figure { margin: 0; }
+.fig-col img { width: 100%; display: block; border-radius: 3px; }
+.fig-col figcaption { font-family: 'Inter', sans-serif; font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+
+/* ─── Full-width sec body variant ───────────────────────────────────────────── */
+.sec-body-full { padding: 44px 56px; background: #fff; }
+.sec-body-full p { font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.8; color: var(--body-text); margin: 0 0 18px; max-width: 720px; }
+.sec-body-full p:last-child { margin-bottom: 0; }
+
+/* ─── Process note ──────────────────────────────────────────────────────────── */
+.process-aside { background: var(--fig-bg); border-left: 4px solid var(--coral); padding: 20px 28px; border-radius: 0 6px 6px 0; margin: 0 56px 44px; }
+.process-aside-label { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--coral); margin-bottom: 10px; }
+.process-aside p { font-family: 'Inter', sans-serif; font-size: 13px; color: var(--body-text); line-height: 1.75; margin: 0; }
+
+/* ─── Bottom banner image ───────────────────────────────────────────────────── */
+.bottom-banner { width: 100%; height: 340px; object-fit: cover; object-position: center; display: block; }
+
+/* ─── Methodology strip ─────────────────────────────────────────────────────── */
+.meth-band { background: var(--fig-bg); padding: 40px 56px; border-top: 2px solid var(--border); }
+.meth-label { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--coral); margin-bottom: 16px; }
+.meth-text p { font-family: 'Inter', sans-serif; font-size: 13px; line-height: 1.75; color: var(--body-text); margin: 0 0 10px; }
+.meth-text p:last-child { margin-bottom: 0; }
+
+/* ─── Dark footer ───────────────────────────────────────────────────────────── */
+.article-footer { background: var(--charcoal); padding: 36px 56px; }
+.article-footer p { font-family: 'Inter', sans-serif; font-size: 12px; color: rgba(255,255,255,0.45); line-height: 1.75; margin: 0 0 6px; }
+.article-footer p:last-child { margin-bottom: 0; }
+.footer-label,
+.footer-cite-label { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--coral); margin-bottom: 14px; }
+.footer-course { color: rgba(255,255,255,0.28); margin-top: 16px; font-size: 11px; }
+</style>
+</head>
+<body>
+
+<!-- ─── SITE MASTHEAD ─── -->
+<header class="site-masthead">
+  <span class="mast-badge">D</span>
+  <span class="mast-rule"></span>
+  <span class="mast-wordmark">DISABILITY &amp; SOCIETY</span>
+  <span class="mast-rule"></span>
+  <span class="mast-sub">RIIPEN &times; DATASTAM &nbsp;&middot;&nbsp; LEADERSHIP 2026</span>
+</header>
+<!-- ─── SERIES PILL NAV ─── -->
+<nav class="team-pill-nav">
+  <span class="pill-label">Series:</span>
+  <a href="Christeen_Article_Preview.html" class="pill inactive">Christeen Amburgey</a>
+  <a href="katie-bevilacqua-data-story.html" class="pill inactive">Katie Bevilacqua</a>
+  <a href="Adam_Haner.html" class="pill inactive">Adam Haner</a>
+  <a href="Tahlia James_Accessibility.html" class="pill inactive">Tahlia James</a>
+  <a href="david-lippman-data-story.html" class="pill active">David Lippman</a>
+</nav>
+
+<!-- ─── HERO ──────────────────────────────────────────────────────────────────── -->
+<div class="hero-grid">
+  <div class="hero-left">
+    <span class="hero-eyebrow">End-of-Life Care Crisis</span>
+    <h1 class="hero-hed">The <span class="coral">Cost</span><br>of Caring</h1>
+    <p class="hero-tagline">As Baby Boomers age and immigration policy tightens, who will be there to care for America's dying?</p>
+    <div class="author-row">
+      <span class="author-avatar"></span>
+      <div>
+        <span class="author-name">By David Lippman</span>
+        <span class="author-meta">Healthcare &amp; Policy &nbsp;&middot;&nbsp; June 2026 &nbsp;&middot;&nbsp; Riipen &times; Datastam</span>
+      </div>
+    </div>
+  </div>
+  <img class="hero-photo" src="assets/david_hero_image.jpeg" alt="End-of-life care">
+</div>
+
+<!-- ─── 3-COL INTRO ───────────────────────────────────────────────────────────── -->
+<div class="intro-cols">
+  <p class="intro-p">When our loved ones suffer, will we do anything within our power to heal them, help them, and comfort them? Or will we decide that their health, their life, their light, is no longer valued? That is the difference hospice and home health care can make — but the United States is on the verge of a critical shortage of the workers who provide it.</p>
+  <div class="intro-pull">
+    <blockquote>Immigrants make up 17% of the U.S. labor force, but account for almost 40% of the nation's home health aides. Immigration policy will determine whether everyone in need can receive care.</blockquote>
+  </div>
+  <p class="intro-p">Death is something everyone considers, but few people think about what the last days, months, or years will look like until they face them — or become a caregiver for an aging parent. The decisions made in Washington about who is allowed to work in this country will determine whether millions of Americans have anyone there to help at all.</p>
+</div>
+
+<!-- ─── SECTION 1: The Need ───────────────────────────────────────────────────── -->
+<div class="sec-head">
+  <div class="sec-badge">1</div>
+  <div class="sec-title">The Need</div>
+</div>
+<div class="sec-body">
+  <div class="sec-text">
+    <p>I have experienced end-of-life caregiving twice in my life. My stepfather battled bone cancer for seven years. He had hospice care for his final two years while my mother and I took him to the hospital for regular appointments and infusions. A few years later, my wife developed an aggressive form of leukemia. She spent a year and a half in and out of the hospital and in-patient rehab centers. I was her caregiver at home, and we had an occasional home health aide before she passed away.</p>
+    <p>Millions of families will go through the strain and trauma of caring for someone at the end of their life. The United States is heading toward a crisis because of the aging of the Baby Boomer population. According to 2020 data, approximately one in every six Americans was over the age of 65 — an increase of approximately 30 percent in the last 15 years — while the average life expectancy was nearly 79 years (Roca 2025). That means a significantly growing number of people are in the final years of their life, implying increased strain on the health care system at large.</p>
+    <div class="pull-block">
+      <p>The rapidly aging Baby Boomer generation means Millennials need to decide what kind of life they want for their parents in their last years — and what level of care will allow them to provide that.</p>
+    </div>
+    <p>Home health care provides acute treatments and services for people who either cannot or do not need to visit a hospital or clinic — wound care, injections, bathing and grooming, or physical therapy ("Home Health Services" n.d.). Hospice care is frequently an all-day level of care designed to reduce discomfort and maintain quality of life at the end of the lives of the elderly or those with severe illnesses ("Hospice" 2021). Nearly half of all Americans die while receiving hospice care, either in their home or in a residential care facility (Daniels 2019). The final months of a person's life, spent in hospice, are marked by physical pain, emotional distress, and the desire to do the best for those with limited time.</p>
+  </div>
+</div>
+
+<!-- ─── FULL-WIDTH FIGURE 1 ───────────────────────────────────────────────────── -->
+<div class="fig-band">
+  <figure>
+    <img src="assets/david-figs/image1.png" alt="Chart showing aging U.S. population trend and life expectancy over time, illustrating the growing share of Americans over 65.">
+    <figcaption><strong>Figure 1:</strong> Aging Population and Life Expectancy. The U.S. population over 65 has grown approximately 30% in 15 years, while average life expectancy has reached nearly 79 years — compounding pressure on end-of-life care systems. Source: Miguel Roca, Global Health, Nutrition, Mortality, Economic Data, Kaggle, 2025.</figcaption>
+  </figure>
+</div>
+
+<!-- ─── SECTION 2: Politics Affects Health Care ───────────────────────────────── -->
+<div class="sec-head">
+  <div class="sec-badge">2</div>
+  <div class="sec-title">Politics Affects Health Care</div>
+</div>
+<div class="sec-body">
+  <div class="sec-2col">
+    <div class="sec-text">
+      <p>Some people will never get to consider end-of-life planning for their loved ones because they die suddenly — due to a heart attack, car crash, or any number of reasons. The rest will go through that process, regardless of their race, gender, finances, or place of residence. The top states for hospice utilization include those with large and small populations, along the coasts and in the heartland, with a mix of political preferences — as seen by the share of voters who chose Donald Trump in the 2024 presidential election (Daniels 2019).</p>
+      <p>Elections may determine whether the U.S. sees a shortfall of home health care and hospice workers in the coming years, however. Experts see immigration policy as an inflection point that will determine whether everyone in need of assistance can receive it and afford the quality of life they deserve in their final years.</p>
+    </div>
+    <div class="fig-col">
+      <figure>
+        <img src="assets/david-figs/image2.png" alt="Chart showing hospice utilization rates across U.S. states alongside their 2024 presidential vote share, demonstrating that hospice use spans the political spectrum.">
+        <figcaption><strong>Figure 2:</strong> Hospice Utilization and Political Leaning. States with the highest hospice utilization span the full political spectrum, demonstrating that end-of-life care is not a partisan issue — even as the policies governing the workforce that delivers it are. Source: Noah Daniels, Medicare Hospice Use &amp; Spending Aggregate Reports, Kaggle, 2019.</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SECTION 3: The Workforce Behind the Care ─────────────────────────────── -->
+<div class="sec-head">
+  <div class="sec-badge">3</div>
+  <div class="sec-title">The Workforce Behind the Care</div>
+</div>
+<div class="sec-body">
+  <div class="sec-2col">
+    <div class="sec-text">
+      <p>Immigrants make up approximately 17 percent of the U.S. labor force, but account for almost 40 percent of the nation's home health aides (Batalova 2023). As the government imposes tougher regulations to reduce the number of immigrants entering the country, advocates say the country will struggle to fill the 10 million caregiver positions required over the next decade. Some seniors have joined protests against the Trump administration's immigration policies because they worry about the implications for health care in this country (Hsu 2026).</p>
+      <p>Because of the high prevalence of immigrants in health care professions overall and home health and hospice care in particular, researchers believe immigration saves lives. A study conducted by researchers from Harvard Medical School, MIT, and University of Rochester found that adding 100 immigrants to a metropolitan area reduces the number of deaths among the elderly by one compared to what would otherwise be expected (Powell 2026). The authors added that foreign-born health care workers supplemented, rather than replaced, American workers without suppressing wages — leading to improved health care and quality of life for the entire community.</p>
+    </div>
+    <div class="fig-col">
+      <figure>
+        <img src="assets/david-figs/image3.jpeg" alt="Bar chart showing immigrant employment shares across U.S. industries, highlighting the outsized representation of foreign-born workers in home health and personal care roles.">
+        <figcaption><strong>Figure 3:</strong> Immigrant Employment in Various Industries. Foreign-born workers make up a disproportionate share of the home health and hospice workforce — nearly 40% of all home health aides — compared to their 17% share of the overall U.S. labor force. Source: USAFacts, "Which Industries Employ the Most Immigrant Workers?" 2023.</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SECTION 4: The Wage Gap Driving the Shortage ─────────────────────────── -->
+<div class="sec-head">
+  <div class="sec-badge">4</div>
+  <div class="sec-title">The Wage Gap Driving the Shortage</div>
+</div>
+<div class="sec-body">
+  <div class="sec-text">
+    <p>One explanation for why so many foreign-born workers end up in the home health and hospice industries is the relatively low pay of those professions. According to data from the U.S. Bureau of Labor Statistics, wages for workers in the home health and hospice care industries rose 40 percent since 2008, while the wage of the average non-supervisory worker in the United States has risen 70 percent in the same time frame (U.S. Bureau of Labor Statistics 2026). As a result, home health and hospice workers earn a median salary of $35,800 per year — while the median salary across all industries is $48,060.</p>
+    <div class="pull-block">
+      <p>Home health workers earn $35,800 per year. The national median across all industries is $48,060. That $12,000 gap is part of why this workforce is so difficult to build and so easy to lose.</p>
+    </div>
+    <p>According to an April 2025 Gallup poll, the share of Americans who said they personally worried about illegal immigration fell by eight points, while the share worried about the affordability and availability of health care rose eight percent (Brenan 2025). Among respondents in the 35–54 age group — who are likely to have aging parents — 55 percent said they had some level of worry about illegal immigration, while 87 percent said they worried about the affordability and availability of health care. As more of them need additional help to care for aging parents, they are more likely to encounter foreign-born workers providing that assistance. That may influence how they view those workers and people like them, leading to a potential shift in voting patterns and in policy.</p>
+    <p>If that shift does not come, and the U.S. continues to tightly limit the number of immigrants entering the country, many Americans are likely to slowly watch their aging loved ones suffer — powerless to provide them the quality of life they deserve.</p>
+  </div>
+</div>
+
+<!-- ─── FULL-WIDTH FIGURE 4 ───────────────────────────────────────────────────── -->
+<div class="fig-band">
+  <figure>
+    <img src="assets/david-figs/image4.png" alt="Chart comparing wage growth for home health and hospice workers versus the U.S. average since 2008, showing that home health wages grew 40% compared to 70% for the average worker.">
+    <figcaption><strong>Figure 4:</strong> Wage Comparison for Home Health and Hospice Workers vs. U.S. Average. Since 2008, home health and hospice wages rose 40% — well below the 70% increase for the average American worker. The resulting median salary of $35,800 is 25% below the national median of $48,060. Source: U.S. Bureau of Labor Statistics, Producer Price Index — Home Health and Hospice Care, FRED, 2026.</figcaption>
+  </figure>
+</div>
+
+<!-- ─── AUTHOR'S PROCESS NOTE ─────────────────────────────────────────────────── -->
+<aside class="process-aside">
+  <div class="process-aside-label">Author's Note</div>
+  <p>This article was developed through Datastam data analysis. Datastam was used to identify relevant data sets, analyze numbers, and visualize potential trends. Interpretations of the data and all writing were done by the author.</p>
+</aside>
+
+<!-- ─── BOTTOM BANNER IMAGE ─── -->
+<img class="bottom-banner" src="assets/david_bottom_banner.jpeg" alt="End-of-life care — closing visual">
+
+<!-- ─── METHODOLOGY STRIP ─── -->
+<div class="meth-band">
+  <div class="meth-label">How this story was built</div>
+  <div class="meth-text">
+    <p>Data: U.S. Bureau of Labor Statistics, Producer Price Index — Home Health and Hospice Care, FRED, 2026. Medicare Hospice Use &amp; Spending Aggregate Reports (Kaggle, 2019). Global Health, Nutrition, Mortality, Economic Data (Kaggle, 2025). Industry immigrant employment share data from USAFacts, 2023.</p>
+    <p>Analysis and visuals: Datastam platform, 2026. All interpretations and writing by the author.</p>
+    <p>Universe: U.S. civilian labor force and Medicare-eligible population. Immigration figures from Bureau of Labor Statistics and Migration Policy Institute.</p>
+  </div>
+</div>
+
+<!-- ─── FOOTER / CITATIONS ─────────────────────────────────────────────────────── -->
+<footer class="article-footer">
+  <div class="footer-cite-label">References</div>
+  <p>Batalova, Jeanne. 2023. "Immigrant Health-Care Workers in the United States." <em>Migrationpolicy.org</em>. April 7, 2023. https://www.migrationpolicy.org/article/immigrant-health-care-workers-united-states.</p>
+  <p>Brenan, Megan. 2025. "Worry about U.S. Economy, Healthcare, Social Security Surges." <em>Gallup</em>. April 3, 2025. https://news.gallup.com/poll/658910/worry-economy-healthcare-social-security-surges.aspx.</p>
+  <p>Daniels, Noah. 2019. "Medicare Hospice Use &amp; Spending Aggregate Reports." <em>Kaggle</em>. https://www.kaggle.com/datasets/cms/medicare-hospice-use-spending-aggregate-reports.</p>
+  <p>"Home Health Services." n.d. <em>Medicare</em>. Accessed May 24, 2026. https://www.medicare.gov/coverage/home-health-services.</p>
+  <p>"Hospice." 2021. <em>Cleveland Clinic</em>. August 13, 2021. https://my.clevelandclinic.org/health/articles/21673-hospice.</p>
+  <p>Hsu, Andrea. 2026. "At 82, She's Jumping into the Fight over Immigration. Here's Why." <em>NPR</em>. April 29, 2026. https://www.npr.org/2026/04/29/nx-s1-5804448/tps-seniors-long-term-care-supreme-court.</p>
+  <p>Powell, Alvin. 2026. "New Study Links More Immigrants with Lower Elderly Mortality." <em>Harvard Gazette</em>. March 20, 2026. https://news.harvard.edu/gazette/story/2026/03/new-study-links-more-immigrants-with-lower-elderly-mortality/.</p>
+  <p>Roca, Miguel. 2025. "Global Health, Nutrition, Mortality, Economic Data." <em>Kaggle</em>. https://www.kaggle.com/datasets/miguelroca/global-health-nutrition-mortality-economic-data/data.</p>
+  <p>U.S. Bureau of Labor Statistics. 2026. "Producer Price Index by Commodity: Health Care Services: Home Health and Hospice Care." <em>FRED</em>. https://fred.stlouisfed.org/series/WPU511103.</p>
+  <p>USAFacts. 2023. "Which Industries Employ the Most Immigrant Workers?" <em>USAFacts</em>. November 10, 2023. https://usafacts.org/articles/which-industries-employ-the-most-immigrant-workers/.</p>
+  <p class="footer-course">Leadership &amp; Data Storytelling &nbsp;&middot;&nbsp; Riipen / Datastam &nbsp;&middot;&nbsp; 2026</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>Before You Vote, Meet Your Neighbors — Disability &amp; Society</title>
+<style>
+/* ─── Design System Tokens ─────────────────────────────────────────────────── */
+:root {
+  --coral: #e8685a;
+  --charcoal: #2e2e3a;
+  --dark: #1c1c2e;
+  --body-text: #3d3d4a;
+  --muted: #8a8a99;
+  --fig-bg: #f5f0ee;
+  --border: #e5dedd;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { margin: 0; background: #fff; font-family: 'Inter', sans-serif; }
+a { color: inherit; text-decoration: none; }
+
+/* ─── 1. Site Masthead ──────────────────────────────────────────────────────── */
+.site-masthead {
+  position: sticky;
+  top: 0;
+  z-index: 300;
+  background: #2e2e3a;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 48px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.site-masthead .mast-badge {
+  background: #e8685a;
+  color: #fff;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+.site-masthead .mast-rule {
+  width: 1px;
+  height: 18px;
+  background: rgba(255,255,255,0.25);
+}
+.site-masthead .mast-wordmark { flex: 1; }
+.site-masthead .mast-sub {
+  font-size: 10px;
+  opacity: 0.55;
+  letter-spacing: 0.08em;
+}
+
+/* ─── 2. Series Pill Nav ────────────────────────────────────────────────────── */
+.team-pill-nav {
+  background: #1c1c2e;
+  padding: 0 48px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  position: sticky;
+  top: 46px;
+  z-index: 299;
+}
+.team-pill-nav .pill-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  margin-right: 4px;
+}
+.team-pill-nav a.pill {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.team-pill-nav a.pill.active {
+  background: #e8685a;
+  color: #fff;
+}
+.team-pill-nav a.pill.inactive {
+  background: rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.65);
+}
+.team-pill-nav a.pill.inactive:hover {
+  background: rgba(255,255,255,0.18);
+  color: #fff;
+}
+
+/* ─── Hero ───────────────────────────────────────────────────────────────────── */
+.hero-grid { display: grid; grid-template-columns: 58fr 42fr; min-height: 300px; }
+.hero-left { padding: 48px 56px; background: #fff; display: flex; flex-direction: column; justify-content: flex-end; }
+.hero-eyebrow { font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--charcoal); display: block; margin-bottom: 6px; }
+.hero-hed { font-family: 'Montserrat', sans-serif; font-size: 52px; font-weight: 900; text-transform: uppercase; line-height: 0.95; color: var(--charcoal); margin: 0 0 4px; }
+.hero-hed .coral { color: var(--coral); }
+.hero-tagline { font-family: 'Inter', sans-serif; font-size: 15px; color: var(--muted); line-height: 1.65; margin: 14px 0 18px; max-width: 480px; }
+.author-row { display: flex; align-items: center; gap: 12px; }
+.author-avatar { width: 40px; height: 40px; border-radius: 50%; background: #c8c8c8; border: 2px solid var(--coral); flex-shrink: 0; object-fit: cover; display: block; }
+.author-name { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; color: var(--charcoal); display: block; }
+.author-meta { font-family: 'Inter', sans-serif; font-size: 11px; color: var(--muted); display: block; }
+.hero-stat { background: var(--coral); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 36px; }
+.hero-stat-img { overflow: hidden; }
+.hero-stat-img img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+.stat-big { font-family: 'Montserrat', sans-serif; font-size: 72px; font-weight: 900; color: #fff; line-height: 1; letter-spacing: -0.02em; }
+.stat-label { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.92); text-align: center; text-transform: uppercase; letter-spacing: 0.1em; line-height: 1.5; }
+
+/* 3-col intro */
+.intro-cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 36px; padding: 44px 56px; border-top: 2px solid var(--border); background: #fff; }
+.intro-p { font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.8; color: var(--body-text); margin: 0; }
+.intro-pull { padding: 0 24px; border-left: 3px solid var(--coral); border-right: 3px solid var(--coral); display: flex; flex-direction: column; justify-content: center; }
+.open-q { font-family: Georgia, serif; font-size: 40px; line-height: 0.7; color: var(--coral); display: block; margin-bottom: 8px; }
+.close-q { font-family: Georgia, serif; font-size: 40px; line-height: 1.2; color: var(--coral); display: block; margin-top: 6px; text-align: right; }
+.intro-pull blockquote { font-family: 'Inter', sans-serif; font-size: 16px; font-style: italic; font-weight: 600; line-height: 1.5; color: var(--charcoal); margin: 0; }
+
+/* Full-width figure */
+.fig-band { background: var(--fig-bg); padding: 40px 56px; }
+.fig-band figure { margin: 0; }
+.fig-band img { width: 100%; border-radius: 4px; display: block; }
+.fig-band figcaption { font-family: 'Inter', sans-serif; font-size: 12px; color: var(--muted); margin-top: 12px; line-height: 1.5; }
+
+/* Section header */
+.sec-head { background: var(--charcoal); display: flex; align-items: center; gap: 20px; padding: 18px 56px; }
+.sec-badge { background: var(--coral); color: #fff; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 16px; flex-shrink: 0; }
+.sec-title { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 20px; letter-spacing: 0.05em; text-transform: uppercase; color: #fff; }
+
+/* Section body */
+.sec-body { padding: 44px 56px; background: #fff; }
+.sec-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.sec-text p { font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.8; color: var(--body-text); margin: 0 0 18px; }
+.sec-text p:last-child { margin-bottom: 0; }
+.pull-block { background: #f7eeeb; border-left: 4px solid var(--coral); padding: 18px 22px; border-radius: 0 4px 4px 0; margin: 20px 0; }
+.pull-block p { font-family: 'Inter', sans-serif; font-size: 15px; font-style: italic; font-weight: 600; color: var(--charcoal); line-height: 1.5; margin: 0; }
+.pull-block cite { display: block; font-family: 'Inter', sans-serif; font-size: 12px; font-style: normal; font-weight: 400; color: var(--muted); margin-top: 8px; }
+.fig-col { background: var(--fig-bg); border-radius: 6px; padding: 20px; }
+.fig-col figure { margin: 0; }
+.fig-col img { width: 100%; display: block; border-radius: 3px; }
+.fig-col figcaption { font-family: 'Inter', sans-serif; font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+
+/* Full-width sec body variant */
+.sec-body-full { padding: 44px 56px; background: #fff; }
+.sec-body-full p { font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.8; color: var(--body-text); margin: 0 0 18px; max-width: 720px; }
+
+/* Action close */
+.action-close { padding: 44px 56px; background: #fff; border-top: 2px solid var(--border); }
+.action-title { font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--charcoal); margin-bottom: 16px; }
+.q-item { font-family: 'Inter', sans-serif; font-size: 14px; font-style: italic; color: var(--body-text); background: var(--fig-bg); border-left: 4px solid var(--coral); padding: 10px 16px; border-radius: 0 4px 4px 0; margin-bottom: 10px; line-height: 1.6; }
+.datastam-link { font-family: 'Inter', sans-serif; font-size: 13px; color: var(--muted); margin-top: 18px; line-height: 1.6; }
+
+/* Methodology strip */
+.meth-band { background: var(--fig-bg); padding: 40px 56px; border-top: 2px solid var(--border); }
+.meth-label { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--coral); margin-bottom: 16px; }
+.meth-2col { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: start; }
+.meth-text p { font-family: 'Inter', sans-serif; font-size: 13px; line-height: 1.75; color: var(--body-text); margin: 0 0 10px; }
+.meth-text p:last-child { margin-bottom: 0; }
+.meth-img img { width: 200px; border-radius: 4px; display: block; }
+
+/* Drop cap */
+.dropcap::first-letter {
+  float: left;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: 68px;
+  line-height: 0.82;
+  margin-right: 7px;
+  margin-top: 2px;
+  color: var(--coral);
+}
+
+/* Bottom banner image */
+.bottom-banner { width: 100%; height: 340px; object-fit: cover; object-position: center; display: block; }
+
+/* Dark footer */
+.article-footer { background: var(--charcoal); padding: 36px 56px; }
+.article-footer .footer-cite-label { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--coral); margin-bottom: 12px; }
+.article-footer p { font-family: 'Inter', sans-serif; font-size: 12px; color: rgba(255,255,255,0.45); line-height: 1.75; margin: 0 0 6px; }
+.article-footer p:last-child { margin-bottom: 0; }
+.article-footer .footer-course { color: rgba(255,255,255,0.28); margin-top: 16px; font-size: 11px; }
+</style>
+</head>
+<body>
+
+<!-- ─── SITE MASTHEAD ─── -->
+<header class="site-masthead">
+  <span class="mast-badge">D</span>
+  <span class="mast-rule"></span>
+  <span class="mast-wordmark">DISABILITY &amp; SOCIETY</span>
+  <span class="mast-rule"></span>
+  <span class="mast-sub">RIIPEN &times; DATASTAM &nbsp;&middot;&nbsp; LEADERSHIP 2026</span>
+</header>
+<!-- ─── SERIES PILL NAV ─── -->
+<nav class="team-pill-nav">
+  <span class="pill-label">Series:</span>
+  <a href="Christeen_Article_Preview.html" class="pill inactive">Christeen Amburgey</a>
+  <a href="katie-bevilacqua-data-story.html" class="pill inactive">Katie Bevilacqua</a>
+  <a href="Adam_Haner.html" class="pill active">Adam Haner</a>
+  <a href="Tahlia James_Accessibility.html" class="pill inactive">Tahlia James</a>
+  <a href="david-lippman-data-story.html" class="pill inactive">David Lippman</a>
+</nav>
+
+<!-- ─── HERO ─── -->
+<div class="hero-grid">
+  <div class="hero-left">
+    <span class="hero-eyebrow">BEFORE YOU VOTE,</span>
+    <h1 class="hero-hed">MEET YOUR <span class="coral">NEIGHBORS</span></h1>
+    <p class="hero-tagline">The data dismantled the story we've been telling about disability in America. The fastest-growing group isn't who you think.</p>
+    <div class="author-row">
+      <img class="author-avatar" src="assets/adam_portrait.jpg" alt="Adam Haner">
+      <div>
+        <span class="author-name">By Adam Haner</span>
+        <span class="author-meta">General Statistics · June 2026 · Riipen &times; Datastam</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-stat-img">
+    <img src="assets/adam_hero_image.jpeg" alt="Americans living with disability">
+  </div>
+</div>
+
+<!-- ─── 3-COL INTRO ─── -->
+<div class="intro-cols">
+  <p class="intro-p dropcap">Jeni looks down at the ballot mailer sitting on her kitchen table. <em>2nd Amendment protections. Fight Against Abortion. No New Wars.</em> Through the window, her son is climbing the steps of the summer school bus: the one he needs because he failed last year. Dyslexia. ADHD. A classroom that wasn't built for either all stole another beautiful summer day from her son.</p>
+  <p class="intro-p">Looking back down on the ballot... Her son isn't listed there. But the people who decide what his school can staff, what his insurance will cover, and what his future looks like are all there... hiding behind political tropes.</p>
+  <div style="overflow: hidden; border-radius: 4px; min-height: 220px;">
+    <img src="assets/AdobeStock_903778464.jpeg" alt="Person at work" style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;">
+  </div>
+</div>
+
+<!-- ─── AGE BAND CHART + INTRO TEXT ─── -->
+<div class="sec-body" style="border-top: 2px solid var(--border);">
+  <div class="sec-2col" style="align-items: center;">
+    <div class="fig-col">
+      <figure>
+        <img src="assets/charts/chart2_age_band_change.png" alt="Horizontal bar chart showing percent change in disability count by age band. 18-34 bar highlighted in coral at +57%, far exceeding all other age groups.">
+        <figcaption><strong>Disability Count Change by Age Band, 2012–2024.</strong> The 18–34 cohort grew 57% — faster than every other age group, including seniors. Source: U.S. Census Bureau, ACS Table B18101, 5-Year Estimates.</figcaption>
+      </figure>
+    </div>
+    <div class="sec-text">
+      <p>Jeni's son isn't an outlier. One in eight Americans lives with a disability today, and the population growing fastest isn't children or retirees. It's adults 18 to 34: people who sat in classrooms like his not long ago. What a school does with a kid who learns differently doesn't stay in that building.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SECTION 1: The Issue Not on the Mailer ─── -->
+<div class="sec-head">
+  <span class="sec-badge">1</span>
+  <span class="sec-title">The Issue Not on the Mailer</span>
+</div>
+<div class="sec-body">
+  <div class="sec-2col" style="align-items: center;">
+    <div class="sec-text">
+      <p>Forty-three point nine million Americans live with a disability. That number has climbed every year for over a decade: from 12.0% of the population in 2012 to 13.3% in 2024. The general population grew 8.6% in that same window. The disability count grew more than twice as fast.</p>
+      <p>None of that appeared on Jeni's mailer. It rarely does. The assumption baked into most policy conversations is that disability is an edge issue — something for specialists, advocates, and families quietly navigating it alone.</p>
+      <div class="pull-block"><p style="font-size:13px;white-space:nowrap;">We all carry a mental image of disability that the data doesn't support anymore.</p></div>
+    </div>
+    <div class="fig-col">
+      <figure>
+        <img src="assets/charts/chart1_rate_over_time.png" alt="Line chart showing U.S. disability rate rising from 12.0% in 2012 to 13.3% in 2024, with male and female lines in near-parallel.">
+        <figcaption><strong>U.S. Disability Rate, 2012–2024.</strong> Overall, male, and female rates move in near-parallel — disability growth is not a gendered phenomenon. Source: U.S. Census Bureau, ACS Table B18101, 5-Year Estimates, 2012–2024; Datastam analysis, 2026. Universe: civilian, non-institutionalized population.</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SECTION 2: It's Not Aging. It's Us. ─── -->
+<div class="sec-head">
+  <span class="sec-badge">2</span>
+  <span class="sec-title">It's Not Aging. It's Us.</span>
+</div>
+<div class="fig-band">
+  <figure>
+    <img src="assets/charts/chart3_disability_types.png" alt="Small-multiples line chart showing six disability types from 2010 to 2024. Cognitive and vision lines trend upward; ambulatory is flat with slight decline. 2020 shown as a visible gap.">
+    <figcaption><strong>Disability Prevalence Rate by Type, 2010–2024.</strong> Cognitive and vision rising; ambulatory flat. The 2020 gap reflects suspended ACS data collection during COVID — not a real change. Source: U.S. Census Bureau, ACS Tables B18102–B18108, 1-Year Estimates.</figcaption>
+  </figure>
+</div>
+<div class="sec-body">
+  <div class="sec-2col" style="row-gap: 0;">
+    <div class="sec-text">
+      <p>The aging population is the cause of rising disability rates, right? Nope. The fastest-growing group is adults 18 to 34: up 57% since 2012.</p>
+      <p>Let's repeat that. 57% of America: from 3.85 million in 2012 to 6.06 million in 2024. These aren't seniors aging into the count. They're people who were Jeni's son's age not long ago. The working-age band, adults 35 to 64, barely moved. Up just 3% over 12 years. The generation entering the workforce is carrying the weight.</p>
+    </div>
+    <div class="sec-text">
+      <p>The rising disabilities affecting this growing group doesn't announce itself visually. Cognitive Disabilities affect how you read, concentrate, and process under pressure. They don't always require a wheelchair. They often require a flexible schedule, an accommodation form; or a school with the resources to actually staff one.</p>
+    </div>
+    <div class="pull-block"><p>The age story and the type story point the same direction: ambulatory difficulty has stayed flat. What rose was cognitive difficulty, up +20%, and vision difficulty, up +22%; the disabilities of the learning and working population.</p></div>
+    <div class="pull-block">
+      <p>"Allowing a student with a hidden disability to struggle academically or socially when all that is needed for success is appropriate accommodations and explicit instruction is no different from failing to provide a ramp for a person in a wheelchair."</p>
+      <cite>— Karen Reed, <em>Supporting Neurodivergent Students in Case-Based Learning</em>, Cardiff University</cite>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SECTION 3: Three Numbers Before You Vote ─── -->
+<div class="sec-head">
+  <span class="sec-badge">3</span>
+  <span class="sec-title">Three Numbers Before You Vote</span>
+</div>
+<div style="background: var(--charcoal); padding: 72px 56px;">
+  <div style="display: grid; grid-template-columns: 1fr 1fr 1fr;">
+    <div style="text-align: center; padding: 0 48px; border-right: 1px solid rgba(255,255,255,0.12);">
+      <div style="font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 100px; color: var(--coral); line-height: 1; letter-spacing: -0.03em;">+20%</div>
+      <div style="font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.85); text-transform: uppercase; letter-spacing: 0.14em; margin-top: 24px; line-height: 1.9;">Americans with a disability<br>since 2012</div>
+    </div>
+    <div style="text-align: center; padding: 0 48px; border-right: 1px solid rgba(255,255,255,0.12);">
+      <div style="font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 100px; color: var(--coral); line-height: 1; letter-spacing: -0.03em;">+163%</div>
+      <div style="font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.85); text-transform: uppercase; letter-spacing: 0.14em; margin-top: 24px; line-height: 1.9;">Health &amp; Medicaid<br>spending, same window</div>
+    </div>
+    <div style="text-align: center; padding: 0 48px;">
+      <div style="font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 100px; color: var(--coral); line-height: 1; letter-spacing: -0.03em;">&minus;13%</div>
+      <div style="font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.85); text-transform: uppercase; letter-spacing: 0.14em; margin-top: 24px; line-height: 1.9;">Income Security per<br>disabled person, real terms</div>
+    </div>
+  </div>
+</div>
+<div class="sec-body">
+  <div class="sec-2col">
+    <div class="sec-text">
+      <p>The last decade of disability policy tells two stories. Usually only one of them makes a candidate's talking points.</p>
+      <p>The first story is good. The disabled population grew 20%. The federal health system responded: Medicaid and Medicare spending rose 163% over the same window. Disabled Americans are more likely to have health coverage today than at any point in the last decade. That is real progress.</p>
+    </div>
+    <div class="sec-text">
+      <p>The second story is harder to tell. In real, inflation-adjusted terms: Income Security, the floor that keeps a disabled person economically stable when they can't work, fell 13% per disabled person between 2012 and 2019. COVID emergency programs temporarily reversed the line. Then the programs ended.</p>
+      <div class="pull-block"><p>The health system expanded. The income floor eroded. The policy system chose clinical coverage over economic survival.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── ADMINISTRATION SPENDING CHART ─── -->
+<div style="background:#2e2e3a;">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" style="width:100%;display:block;">
+    <rect width="1200" height="520" fill="#2e2e3a"/>
+
+    <!-- Title -->
+    <text x="600" y="33" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="700" font-size="11" fill="rgba(255,255,255,0.4)" letter-spacing="2">DISABILITY SPENDING VS. POPULATION · BY ADMINISTRATION · 2012–2024</text>
+
+    <!-- Administration brackets -->
+    <text x="289" y="54" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="700" font-size="11" fill="#5b8fd9" letter-spacing="2">OBAMA</text>
+    <line x1="99"   y1="60" x2="479"  y2="60" stroke="#5b8fd9" stroke-width="1.5" opacity="0.5"/>
+    <line x1="99"   y1="60" x2="99"   y2="67" stroke="#5b8fd9" stroke-width="1.5" opacity="0.5"/>
+    <line x1="479"  y1="60" x2="479"  y2="67" stroke="#5b8fd9" stroke-width="1.5" opacity="0.5"/>
+
+    <text x="656" y="54" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="700" font-size="11" fill="#e07050" letter-spacing="2">TRUMP</text>
+    <line x1="506.5" y1="60" x2="805"  y2="60" stroke="#e07050" stroke-width="1.5" opacity="0.5"/>
+    <line x1="506.5" y1="60" x2="506.5" y2="67" stroke="#e07050" stroke-width="1.5" opacity="0.5"/>
+    <line x1="805"   y1="60" x2="805"  y2="67" stroke="#e07050" stroke-width="1.5" opacity="0.5"/>
+
+    <text x="982" y="54" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="700" font-size="11" fill="#4ecdc4" letter-spacing="2">BIDEN</text>
+    <line x1="832.5" y1="60" x2="1131" y2="60" stroke="#4ecdc4" stroke-width="1.5" opacity="0.5"/>
+    <line x1="832.5" y1="60" x2="832.5" y2="67" stroke="#4ecdc4" stroke-width="1.5" opacity="0.5"/>
+    <line x1="1131"  y1="60" x2="1131" y2="67" stroke="#4ecdc4" stroke-width="1.5" opacity="0.5"/>
+
+    <!-- Horizontal grid lines -->
+    <line x1="85" y1="353.7" x2="1145" y2="353.7" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+    <line x1="85" y1="287.3" x2="1145" y2="287.3" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+    <line x1="85" y1="221.0" x2="1145" y2="221.0" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+    <line x1="85" y1="154.6" x2="1145" y2="154.6" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+    <line x1="85" y1="88.3"  x2="1145" y2="88.3"  stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+
+    <!-- Left Y-axis: spending -->
+    <text x="78" y="357"  text-anchor="end" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">$500B</text>
+    <text x="78" y="291"  text-anchor="end" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">$1,000B</text>
+    <text x="78" y="225"  text-anchor="end" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">$1,500B</text>
+    <text x="78" y="158"  text-anchor="end" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">$2,000B</text>
+    <text x="78" y="92"   text-anchor="end" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">$2,500B</text>
+
+    <!-- Right Y-axis: disability millions -->
+    <text x="1152" y="401" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">37M</text>
+    <text x="1152" y="357" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">38M</text>
+    <text x="1152" y="313" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">39M</text>
+    <text x="1152" y="269" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">40M</text>
+    <text x="1152" y="225" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">41M</text>
+    <text x="1152" y="181" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">42M</text>
+    <text x="1152" y="138" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">43M</text>
+    <text x="1152" y="94"  font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">44M</text>
+
+    <!-- Obama bars (#5b8fd9) -->
+    <rect x="99"   y="303.9" width="54" height="116.1" fill="#5b8fd9" opacity="0.88"/>
+    <rect x="180.5" y="301.3" width="54" height="118.7" fill="#5b8fd9" opacity="0.88"/>
+    <rect x="262"  y="292.6" width="54" height="127.4" fill="#5b8fd9" opacity="0.88"/>
+    <rect x="343.5" y="286.0" width="54" height="134.0" fill="#5b8fd9" opacity="0.88"/>
+    <rect x="425"  y="282.0" width="54" height="138.0" fill="#5b8fd9" opacity="0.88"/>
+
+    <!-- Trump bars (#e07050) -->
+    <rect x="506.5" y="280.7" width="54" height="139.3" fill="#e07050" opacity="0.88"/>
+    <rect x="588"   y="280.0" width="54" height="140.0" fill="#e07050" opacity="0.88"/>
+    <rect x="669.5" y="277.4" width="54" height="142.6" fill="#e07050" opacity="0.88"/>
+    <rect x="751"   y="153.3" width="54" height="266.7" fill="#e07050" opacity="0.88"/>
+
+    <!-- Biden bars (#4ecdc4) -->
+    <rect x="832.5" y="94.9"  width="54" height="325.1" fill="#4ecdc4" opacity="0.88"/>
+    <rect x="914"   y="183.8" width="54" height="236.2" fill="#4ecdc4" opacity="0.88"/>
+    <rect x="995.5" y="199.1" width="54" height="220.9" fill="#4ecdc4" opacity="0.88"/>
+    <rect x="1077"  y="210.4" width="54" height="209.6" fill="#4ecdc4" opacity="0.88"/>
+
+    <!-- Disability line: 2012–2019 -->
+    <polyline fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"
+      points="125.8,398.4 207.3,363.9 288.8,342.4 370.3,325.1 451.8,299.3 533.3,269.1 614.8,247.5 696.3,225.9"/>
+    <!-- Disability line: gap indicator (dashed, 2019→2021) -->
+    <line x1="696.3" y1="225.9" x2="859.3" y2="204.4" stroke="rgba(255,255,255,0.18)" stroke-width="2" stroke-dasharray="5,6"/>
+    <!-- Disability line: 2021–2024 -->
+    <polyline fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"
+      points="859.3,204.4 940.8,174.2 1022.3,139.7 1103.8,100.9"/>
+
+    <!-- Dots on disability line -->
+    <circle cx="125.8"  cy="398.4" r="4" fill="#2e2e3a" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="207.3"  cy="363.9" r="4" fill="#2e2e3a" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="288.8"  cy="342.4" r="4" fill="#2e2e3a" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="370.3"  cy="325.1" r="4" fill="#2e2e3a" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="451.8"  cy="299.3" r="4" fill="#2e2e3a" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="533.3"  cy="269.1" r="4" fill="#2e2e3a" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="614.8"  cy="247.5" r="4" fill="#2e2e3a" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="696.3"  cy="225.9" r="4" fill="#2e2e3a" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="859.3"  cy="204.4" r="4" fill="#2e2e3a" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="940.8"  cy="174.2" r="4" fill="#2e2e3a" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="1022.3" cy="139.7" r="4" fill="#2e2e3a" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="1103.8" cy="100.9" r="4" fill="#2e2e3a" stroke="#ffffff" stroke-width="2"/>
+
+    <!-- Baseline -->
+    <line x1="85" y1="420" x2="1145" y2="420" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+
+    <!-- X-axis labels -->
+    <text x="125.8"  y="437" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">2012</text>
+    <text x="207.3"  y="437" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">2013</text>
+    <text x="288.8"  y="437" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">2014</text>
+    <text x="370.3"  y="437" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">2015</text>
+    <text x="451.8"  y="437" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">2016</text>
+    <text x="533.3"  y="437" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">2017</text>
+    <text x="614.8"  y="437" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">2018</text>
+    <text x="696.3"  y="437" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">2019</text>
+    <text x="777.8"  y="437" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.2)">2020</text>
+    <text x="859.3"  y="437" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">2021</text>
+    <text x="940.8"  y="437" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">2022</text>
+    <text x="1022.3" y="437" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">2023</text>
+    <text x="1103.8" y="437" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">2024</text>
+
+    <!-- 2020 gap annotation -->
+    <text x="777.8" y="453" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="rgba(255,255,255,0.18)">NO ACS</text>
+
+    <!-- Legend -->
+    <rect x="198" y="472" width="12" height="12" fill="#5b8fd9" opacity="0.88"/>
+    <text x="216" y="482" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.45)">Health + Income Security Spending · Obama</text>
+    <rect x="510" y="472" width="12" height="12" fill="#e07050" opacity="0.88"/>
+    <text x="528" y="482" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.45)">Trump</text>
+    <rect x="602" y="472" width="12" height="12" fill="#4ecdc4" opacity="0.88"/>
+    <text x="620" y="482" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.45)">Biden</text>
+    <line x1="718" y1="478" x2="746" y2="478" stroke="#ffffff" stroke-width="2.5"/>
+    <circle cx="732" cy="478" r="3.5" fill="#2e2e3a" stroke="#ffffff" stroke-width="2"/>
+    <text x="754" y="482" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.45)">People w/ Disability (right axis)</text>
+  </svg>
+  <div style="padding:0 56px 28px; font-family:'Inter',sans-serif; font-size:12px; color:rgba(255,255,255,0.3); line-height:1.65;">
+    <strong style="color:rgba(255,255,255,0.42);">Disability Spending vs. Population by Administration, 2012–2024.</strong> Combined Health and Income Security federal outlays, colored by administration. White line: civilian non-institutionalized population with a disability (millions, right axis). 2020 ACS estimates not published. Sources: U.S. Census Bureau, ACS Table B18101; OMB Table 3.2, FY2027 Budget.
+  </div>
+</div>
+
+<!-- ─── FULL-WIDTH FIGURE: Chart 5 — COVID Spike ─── -->
+<div class="fig-band">
+  <figure>
+    <img src="assets/charts/chart5_covid_spike.png" alt="Bar chart showing 2019 to 2020 federal outlay increases by budget function. Income Security bar dominates at +$749B, labeled as COVID emergency programs. Other functions show modest increases by comparison.">
+    <figcaption><strong>2019→2020 Federal Outlay Increases by Function ($ Billions).</strong> The Income Security spike was COVID emergency programs — stimulus, expanded unemployment, PPP — not disability policy. Source: U.S. Office of Management and Budget, "Table 3.2 — Outlays by Function and Subfunction: 1962–2031," FY2027 Budget. Single-year nominal change, 2019 to 2020.</figcaption>
+  </figure>
+</div>
+
+<!-- ─── SECTION 4: The Spike That Wasn't Disability Policy ─── -->
+<div class="sec-head">
+  <span class="sec-badge">4</span>
+  <span class="sec-title">The Spike That Wasn't Disability Policy</span>
+</div>
+<div class="sec-body-full">
+  <p>When you see the Income Security spending chart, there's a spike in 2020 that is hard to miss. It might read as the government finally catching up to a decade of rising need.</p>
+  <p>It didn't. That spike was COVID — stimulus payments, expanded unemployment, and emergency relief sent to tens of millions of Americans regardless of disability status. Emergency medicine for a broken economy. Not a policy shift for disabled people.</p>
+  <p>The chart shows exactly where the money went — and how fast it left. By 2022, spending was unwinding. The disability count kept rising.</p>
+  <div class="pull-block" style="max-width:720px;"><p>Strip away the COVID emergency spike, and the structural story is clear: while disability was rising, the income floor was already eroding.</p></div>
+  <p>Between 2012 and 2019, before the emergency and before the spike, Income Security spending fell from $541 billion to $515 billion nominally. Against a decade of inflation, that's a real decline. The income floor was moving in the wrong direction before anyone declared a crisis. The emergency money came, masked the problem, and left. The disability count never followed it back down.</p>
+</div>
+
+<!-- ─── TWO-TRACK POLICY RESPONSE CHART ─── -->
+<div style="background:#2e2e3a;">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" style="width:100%;display:block;">
+    <rect width="1200" height="500" fill="#2e2e3a"/>
+
+    <!-- Title -->
+    <text x="90" y="35" font-family="Montserrat,sans-serif" font-weight="700" font-size="11" fill="rgba(255,255,255,0.4)" letter-spacing="2">TWO-TRACK POLICY RESPONSE · REAL SPENDING INDEXED TO 2012 = 100</text>
+
+    <!-- Grid lines -->
+    <line x1="90" y1="377" x2="1090" y2="377" stroke="rgba(255,255,255,0.18)" stroke-width="1" stroke-dasharray="5,5"/>
+    <line x1="90" y1="289" x2="1090" y2="289" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+    <line x1="90" y1="201" x2="1090" y2="201" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+    <line x1="90" y1="113" x2="1090" y2="113" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+
+    <!-- Y-axis labels -->
+    <text x="82" y="381" text-anchor="end" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">100</text>
+    <text x="82" y="293" text-anchor="end" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">150</text>
+    <text x="82" y="205" text-anchor="end" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">200</text>
+    <text x="82" y="117" text-anchor="end" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">250</text>
+    <text x="92" y="371" font-family="Inter,sans-serif" font-size="9" fill="rgba(255,255,255,0.22)">2012 BASELINE</text>
+
+    <!-- COVID shading band (2020–2021) -->
+    <rect x="715" y="60" width="208" height="370" fill="rgba(255,255,255,0.04)"/>
+    <text x="819" y="148" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="rgba(255,255,255,0.28)" font-style="italic">COVID</text>
+    <text x="819" y="161" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="rgba(255,255,255,0.28)" font-style="italic">emergency</text>
+
+    <!-- Health line (coral) -->
+    <polyline fill="none" stroke="#e8685a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"
+      points="90,377 173,374 257,352 340,316 423,305 507,300 590,297 673,287 757,216 840,211 923,194 1007,213 1090,216"/>
+
+    <!-- Income Security line (steel blue) -->
+    <polyline fill="none" stroke="#7eb8d4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"
+      points="90,377 173,381 257,391 340,393 423,393 507,400 590,406 673,403 757,189 840,99 923,335 1007,363 1090,394"/>
+
+    <!-- Dots — Health -->
+    <circle cx="90"  cy="377" r="3.5" fill="#2e2e3a" stroke="#e8685a" stroke-width="2"/>
+    <circle cx="173" cy="374" r="3.5" fill="#2e2e3a" stroke="#e8685a" stroke-width="2"/>
+    <circle cx="257" cy="352" r="3.5" fill="#2e2e3a" stroke="#e8685a" stroke-width="2"/>
+    <circle cx="340" cy="316" r="3.5" fill="#2e2e3a" stroke="#e8685a" stroke-width="2"/>
+    <circle cx="423" cy="305" r="3.5" fill="#2e2e3a" stroke="#e8685a" stroke-width="2"/>
+    <circle cx="507" cy="300" r="3.5" fill="#2e2e3a" stroke="#e8685a" stroke-width="2"/>
+    <circle cx="590" cy="297" r="3.5" fill="#2e2e3a" stroke="#e8685a" stroke-width="2"/>
+    <circle cx="673" cy="287" r="3.5" fill="#2e2e3a" stroke="#e8685a" stroke-width="2"/>
+    <circle cx="757" cy="216" r="3.5" fill="#2e2e3a" stroke="#e8685a" stroke-width="2"/>
+    <circle cx="840" cy="211" r="3.5" fill="#2e2e3a" stroke="#e8685a" stroke-width="2"/>
+    <circle cx="923" cy="194" r="3.5" fill="#2e2e3a" stroke="#e8685a" stroke-width="2"/>
+    <circle cx="1007" cy="213" r="3.5" fill="#2e2e3a" stroke="#e8685a" stroke-width="2"/>
+    <circle cx="1090" cy="216" r="3.5" fill="#2e2e3a" stroke="#e8685a" stroke-width="2"/>
+
+    <!-- Dots — Income -->
+    <circle cx="173" cy="381" r="3.5" fill="#2e2e3a" stroke="#7eb8d4" stroke-width="2"/>
+    <circle cx="257" cy="391" r="3.5" fill="#2e2e3a" stroke="#7eb8d4" stroke-width="2"/>
+    <circle cx="340" cy="393" r="3.5" fill="#2e2e3a" stroke="#7eb8d4" stroke-width="2"/>
+    <circle cx="423" cy="393" r="3.5" fill="#2e2e3a" stroke="#7eb8d4" stroke-width="2"/>
+    <circle cx="507" cy="400" r="3.5" fill="#2e2e3a" stroke="#7eb8d4" stroke-width="2"/>
+    <circle cx="590" cy="406" r="3.5" fill="#2e2e3a" stroke="#7eb8d4" stroke-width="2"/>
+    <circle cx="673" cy="403" r="3.5" fill="#2e2e3a" stroke="#7eb8d4" stroke-width="2"/>
+    <circle cx="757" cy="189" r="3.5" fill="#2e2e3a" stroke="#7eb8d4" stroke-width="2"/>
+    <circle cx="840" cy="99"  r="3.5" fill="#2e2e3a" stroke="#7eb8d4" stroke-width="2"/>
+    <circle cx="923" cy="335" r="3.5" fill="#2e2e3a" stroke="#7eb8d4" stroke-width="2"/>
+    <circle cx="1007" cy="363" r="3.5" fill="#2e2e3a" stroke="#7eb8d4" stroke-width="2"/>
+    <circle cx="1090" cy="394" r="3.5" fill="#2e2e3a" stroke="#7eb8d4" stroke-width="2"/>
+
+    <!-- Pre-COVID annotation: income was already falling -->
+    <line x1="590" y1="406" x2="460" y2="432" stroke="rgba(255,255,255,0.18)" stroke-width="1" stroke-dasharray="3,3"/>
+    <text x="350" y="430" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="rgba(255,255,255,0.35)" font-style="italic">Income eroding in real terms</text>
+    <text x="350" y="442" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="rgba(255,255,255,0.35)" font-style="italic">before COVID arrived</text>
+
+    <!-- End labels -->
+    <text x="1097" y="219" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#e8685a">Health</text>
+    <text x="1097" y="231" font-family="Inter,sans-serif" font-size="10" fill="rgba(232,104,90,0.7)">+92% real</text>
+    <text x="1097" y="391" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#7eb8d4">Income</text>
+    <text x="1097" y="403" font-family="Inter,sans-serif" font-size="10" fill="rgba(126,184,212,0.7)">−10% real</text>
+
+    <!-- Baseline -->
+    <line x1="90" y1="430" x2="1090" y2="430" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+
+    <!-- X-axis labels -->
+    <text x="90"   y="447" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">2012</text>
+    <text x="173"  y="447" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">2013</text>
+    <text x="257"  y="447" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">2014</text>
+    <text x="340"  y="447" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">2015</text>
+    <text x="423"  y="447" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">2016</text>
+    <text x="507"  y="447" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">2017</text>
+    <text x="590"  y="447" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">2018</text>
+    <text x="673"  y="447" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">2019</text>
+    <text x="757"  y="447" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.2)">2020</text>
+    <text x="840"  y="447" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">2021</text>
+    <text x="923"  y="447" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">2022</text>
+    <text x="1007" y="447" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">2023</text>
+    <text x="1090" y="447" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.38)">2024</text>
+
+    <!-- Legend -->
+    <line x1="330" y1="475" x2="358" y2="475" stroke="#e8685a" stroke-width="2.5"/>
+    <circle cx="344" cy="475" r="3.5" fill="#2e2e3a" stroke="#e8685a" stroke-width="2"/>
+    <text x="366" y="479" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.45)">Health / Medicaid spending</text>
+    <line x1="580" y1="475" x2="608" y2="475" stroke="#7eb8d4" stroke-width="2.5"/>
+    <circle cx="594" cy="475" r="3.5" fill="#2e2e3a" stroke="#7eb8d4" stroke-width="2"/>
+    <text x="616" y="479" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,0.45)">Income Security spending (SSI, SSDI, housing)</text>
+  </svg>
+  <div style="padding:0 56px 28px; font-family:'Inter',sans-serif; font-size:12px; color:rgba(255,255,255,0.3); line-height:1.65;">
+    <strong style="color:rgba(255,255,255,0.42);">Two-Track Policy Response, 2012–2024.</strong> Both series inflation-adjusted to 2012 dollars (CPI-U) and indexed to 100. Health spending nearly doubled in real terms. Income Security ended 2024 below its 2012 floor — the COVID spike was emergency medicine, not a policy shift. Sources: U.S. Office of Management and Budget, Table 3.2, FY2027 Budget; CPI-U annual averages, BLS.
+  </div>
+</div>
+
+<!-- ─── SECTION 5: The System Kept People Alive. Not Whole. ─── -->
+<div class="sec-head">
+  <span class="sec-badge">5</span>
+  <span class="sec-title">The System Kept People Alive. Not Whole.</span>
+</div>
+<div class="sec-body-full">
+  <p>Jeni's son won't appear on any ballot this fall. But the people who decide what his school can staff: his IEP, his classroom aide, the therapy his insurance covers or doesn't. Those people are on it.</p>
+  <p>The system kept people like him alive. It didn't always keep them whole.</p>
+  <p>You don't have to be a policy expert to close that gap. You just have to ask.</p>
+</div>
+
+<!-- ─── ACTION CLOSE ─── -->
+<div class="action-close">
+  <div class="action-title">Questions to ask any candidate</div>
+  <div class="q-item">What is your position on Medicaid home-and-community-based care as an alternative to nursing home placement?</div>
+  <div class="q-item">How would you address the SSDI processing backlog — and what does closing it mean for your budget priorities?</div>
+  <div class="q-item">What's your plan for school districts that cannot fund IEP and 504 services as written?</div>
+  <div class="q-item">Where do you stand on enforcing mental health parity — and how do you measure whether it's working?</div>
+  <p class="datastam-link">Explore the full data behind this story at <strong>Datastam</strong>. Census tables are public and searchable at data.census.gov.</p>
+</div>
+
+<!-- ─── BOTTOM BANNER IMAGE — swap src here to change closing photo ─── -->
+<img class="bottom-banner" src="assets/adam_bottom_banner.jpeg" alt="Disability and society — closing visual">
+
+<!-- ─── METHODOLOGY STRIP ─── -->
+<div class="meth-band">
+  <div class="meth-label">How this story was built</div>
+  <div class="meth-2col">
+    <div class="meth-text">
+      <p>Data: U.S. Census Bureau, American Community Survey, Tables B18101 and variants (B18101A–I, B18102–B18108), 5-Year and 1-Year Estimates, 2010–2024.</p>
+      <p>Analysis and visuals: Datastam platform, 2026.</p>
+      <p>2020 gap: No standard 1-year ACS estimates were published for 2020 due to COVID-19 disruption. The gap is real — not a download error.</p>
+      <p>Spending data: OMB Table 3.2, FY2027 Budget. Budget functions are proxies — "Health" captures all Medicaid, not exclusively disability spending. Inflation-adjusted figures use CPI-U (2012 base).</p>
+      <p>Universe: Civilian, non-institutionalized population. Nursing homes, prisons, and military barracks are excluded — true prevalence is slightly higher.</p>
+    </div>
+    <div class="meth-img">
+      <img src="assets/datastam/Datastam%20Bias%20in%20thinking.png" alt="Datastam: Bias in Thinking">
+    </div>
+  </div>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer class="article-footer">
+  <div class="footer-cite-label">Sources</div>
+  <p>U.S. Census Bureau. "Sex by Age by Disability Status," American Community Survey, Table B18101, 2024, data.census.gov.</p>
+  <p>U.S. Census Bureau. American Community Survey, Tables B18101A–I and B18102–B18108, 1-Year Estimates, 2010–2024, data.census.gov.</p>
+  <p>U.S. Office of Management and Budget. "Table 3.2 — Outlays by Function and Subfunction: 1962–2031," <em>Fiscal Year 2027 Budget of the U.S. Government</em>, 2026. govinfo.gov/app/collection/budget/2027.</p>
+  <p>Datastam. Analysis reports 8–12, generated 2026-05-23.</p>
+  <p>Reed, Karen. "Supporting Neurodivergent Students in Case-Based Learning," <em>Karen Reed's Blog</em>, Cardiff University. blogs.cardiff.ac.uk/karen-reed/.</p>
+  <p class="footer-course">Leadership &amp; Data Storytelling &nbsp;&middot;&nbsp; Riipen / Datastam &nbsp;&middot;&nbsp; 2026</p>
+</footer>
+
+</body>
+</html>

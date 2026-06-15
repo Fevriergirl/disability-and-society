@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>Access Is Not the Same as Inclusion — Christeen Amburgey</title>
+<style>
+/* ─── Design System Tokens ─────────────────────────────────────────────────── */
+:root {
+  --coral: #e8685a;
+  --charcoal: #2e2e3a;
+  --dark: #1c1c2e;
+  --body-text: #3d3d4a;
+  --muted: #8a8a99;
+  --fig-bg: #f5f0ee;
+  --border: #e5dedd;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { margin: 0; background: #fff; font-family: 'Inter', sans-serif; }
+a { color: inherit; text-decoration: none; }
+
+/* ─── 1. Site Masthead ──────────────────────────────────────────────────────── */
+.site-masthead {
+  position: sticky;
+  top: 0;
+  z-index: 300;
+  background: #2e2e3a;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 48px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.site-masthead .mast-badge {
+  background: #e8685a;
+  color: #fff;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+.site-masthead .mast-rule {
+  width: 1px;
+  height: 18px;
+  background: rgba(255,255,255,0.25);
+}
+.site-masthead .mast-wordmark { flex: 1; }
+.site-masthead .mast-sub {
+  font-size: 10px;
+  opacity: 0.55;
+  letter-spacing: 0.08em;
+}
+
+/* ─── 2. Series Pill Nav ────────────────────────────────────────────────────── */
+.team-pill-nav {
+  background: #1c1c2e;
+  padding: 0 48px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  position: sticky;
+  top: 46px;
+  z-index: 299;
+}
+.team-pill-nav .pill-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  margin-right: 4px;
+}
+.team-pill-nav a.pill {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.team-pill-nav a.pill.active {
+  background: #e8685a;
+  color: #fff;
+}
+.team-pill-nav a.pill.inactive {
+  background: rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.65);
+}
+.team-pill-nav a.pill.inactive:hover {
+  background: rgba(255,255,255,0.18);
+  color: #fff;
+}
+
+/* ─── Hero ──────────────────────────────────────────────────────────────────── */
+.hero-grid { display: grid; grid-template-columns: 58fr 42fr; min-height: 300px; }
+.hero-left { padding: 48px 56px; background: #fff; display: flex; flex-direction: column; justify-content: flex-end; }
+.hero-eyebrow { font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--charcoal); display: block; margin-bottom: 6px; }
+.hero-hed { font-family: 'Montserrat', sans-serif; font-size: 52px; font-weight: 900; text-transform: uppercase; line-height: 0.95; color: var(--charcoal); margin: 0 0 4px; }
+.hero-hed .coral { color: var(--coral); }
+.hero-tagline { font-family: 'Inter', sans-serif; font-size: 15px; color: var(--muted); line-height: 1.65; margin: 14px 0 18px; max-width: 480px; }
+.author-row { display: flex; align-items: center; gap: 12px; }
+.author-avatar { width: 40px; height: 40px; border-radius: 50%; background: #c8c8c8; border: 2px solid var(--coral); flex-shrink: 0; }
+.author-name { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; color: var(--charcoal); display: block; }
+.author-meta { font-family: 'Inter', sans-serif; font-size: 11px; color: var(--muted); display: block; }
+.hero-stat { background: var(--coral); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 36px; }
+.hero-stat-img { overflow: hidden; }
+.hero-stat-img img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+.stat-big { font-family: 'Montserrat', sans-serif; font-size: 72px; font-weight: 900; color: #fff; line-height: 1; letter-spacing: -0.02em; }
+.stat-label { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.92); text-align: center; text-transform: uppercase; letter-spacing: 0.1em; line-height: 1.5; }
+
+/* ─── 3-col intro ───────────────────────────────────────────────────────────── */
+.intro-cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 36px; padding: 44px 56px; border-top: 2px solid var(--border); background: #fff; }
+.intro-p { font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.8; color: var(--body-text); margin: 0; }
+.intro-pull { padding: 0 24px; border-left: 3px solid var(--coral); border-right: 3px solid var(--coral); display: flex; flex-direction: column; justify-content: center; }
+.open-q { font-family: Georgia, serif; font-size: 40px; line-height: 0.7; color: var(--coral); display: block; margin-bottom: 8px; }
+.close-q { font-family: Georgia, serif; font-size: 40px; line-height: 1.2; color: var(--coral); display: block; margin-top: 6px; text-align: right; }
+.intro-pull blockquote { font-family: 'Inter', sans-serif; font-size: 16px; font-style: italic; font-weight: 600; line-height: 1.5; color: var(--charcoal); margin: 0; }
+
+/* ─── Full-width figure ─────────────────────────────────────────────────────── */
+.fig-band { background: var(--fig-bg); padding: 40px 56px; }
+.fig-band figure { margin: 0; }
+.fig-band img { width: 100%; border-radius: 4px; display: block; }
+.fig-band figcaption { font-family: 'Inter', sans-serif; font-size: 12px; color: var(--muted); margin-top: 12px; line-height: 1.5; }
+
+/* ─── Section header ────────────────────────────────────────────────────────── */
+.sec-head { background: var(--charcoal); display: flex; align-items: center; gap: 20px; padding: 18px 56px; }
+.sec-badge { background: var(--coral); color: #fff; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 16px; flex-shrink: 0; }
+.sec-title { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 20px; letter-spacing: 0.05em; text-transform: uppercase; color: #fff; }
+
+/* ─── Section body ──────────────────────────────────────────────────────────── */
+.sec-body { padding: 44px 56px; background: #fff; }
+.sec-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.sec-text p { font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.8; color: var(--body-text); margin: 0 0 18px; }
+.sec-text p:last-child { margin-bottom: 0; }
+.pull-block { background: #f7eeeb; border-left: 4px solid var(--coral); padding: 18px 22px; border-radius: 0 4px 4px 0; margin: 20px 0; }
+.pull-block p { font-family: 'Inter', sans-serif; font-size: 15px; font-style: italic; font-weight: 600; color: var(--charcoal); line-height: 1.5; margin: 0; }
+.fig-col { background: var(--fig-bg); border-radius: 6px; padding: 20px; }
+.fig-col figure { margin: 0; }
+.fig-col img { width: 100%; display: block; border-radius: 3px; }
+.fig-col figcaption { font-family: 'Inter', sans-serif; font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+
+/* ─── Full-width sec body variant ───────────────────────────────────────────── */
+.sec-body-full { padding: 44px 56px; background: #fff; }
+.sec-body-full p { font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.8; color: var(--body-text); margin: 0 0 18px; max-width: 720px; }
+.sec-body-full p:last-child { margin-bottom: 0; }
+
+/* ─── Process note ──────────────────────────────────────────────────────────── */
+.process-aside { background: var(--fig-bg); border-left: 4px solid var(--coral); padding: 20px 28px; border-radius: 0 6px 6px 0; margin: 0 56px 44px; }
+.process-aside-label { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--coral); margin-bottom: 10px; }
+.process-aside p { font-family: 'Inter', sans-serif; font-size: 13px; color: var(--body-text); line-height: 1.75; margin: 0; }
+
+/* ─── Bottom banner image ───────────────────────────────────────────────────── */
+.bottom-banner { width: 100%; height: 340px; object-fit: cover; object-position: center; display: block; }
+
+/* ─── Dark footer ───────────────────────────────────────────────────────────── */
+.article-footer { background: var(--charcoal); padding: 36px 56px; }
+.article-footer p { font-family: 'Inter', sans-serif; font-size: 12px; color: rgba(255,255,255,0.45); line-height: 1.75; margin: 0 0 6px; }
+.article-footer p:last-child { margin-bottom: 0; }
+.footer-label,
+.footer-cite-label { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--coral); margin-bottom: 14px; }
+.footer-course { color: rgba(255,255,255,0.28); margin-top: 16px; font-size: 11px; }
+</style>
+</head>
+<body>
+
+<!-- ─── SITE MASTHEAD ─── -->
+<header class="site-masthead">
+  <span class="mast-badge">D</span>
+  <span class="mast-rule"></span>
+  <span class="mast-wordmark">DISABILITY &amp; SOCIETY</span>
+  <span class="mast-rule"></span>
+  <span class="mast-sub">RIIPEN &times; DATASTAM &nbsp;&middot;&nbsp; LEADERSHIP 2026</span>
+</header>
+<!-- ─── SERIES PILL NAV ─── -->
+<nav class="team-pill-nav">
+  <span class="pill-label">Series:</span>
+  <a href="Christeen_Article_Preview.html" class="pill active">Christeen Amburgey</a>
+  <a href="katie-bevilacqua-data-story.html" class="pill inactive">Katie Bevilacqua</a>
+  <a href="Adam_Haner.html" class="pill inactive">Adam Haner</a>
+  <a href="Tahlia James_Accessibility.html" class="pill inactive">Tahlia James</a>
+  <a href="david-lippman-data-story.html" class="pill inactive">David Lippman</a>
+</nav>
+
+<!-- ─── HERO ──────────────────────────────────────────────────────────────────── -->
+<div class="hero-grid">
+  <div class="hero-left">
+    <span class="hero-eyebrow">Access Is Not</span>
+    <h1 class="hero-hed"><span class="coral">The Same As</span><br>Inclusion</h1>
+    <p class="hero-tagline">Why education data must tell the story of friction, not just compliance.</p>
+    <div class="author-row">
+      <span class="author-avatar"></span>
+      <div>
+        <span class="author-name">By Christeen Amburgey</span>
+        <span class="author-meta">Education &amp; Disability &nbsp;&middot;&nbsp; June 2026 &nbsp;&middot;&nbsp; Riipen &times; Datastam</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-stat-img">
+    <img src="assets/christeen_hero_image.jpeg" alt="Students with disabilities in education">
+  </div>
+</div>
+
+<!-- ─── 3-COL INTRO ───────────────────────────────────────────────────────────── -->
+<div class="intro-cols">
+  <p class="intro-p">For many students with disabilities, the problem is not always that the school door is closed. Sometimes the door is technically open, but the hallway is too narrow, the course site is confusing, the materials do not work with assistive technology, the accommodation arrives after the assignment is due, or the student has to keep proving a need that should have already been anticipated. That is the difference between access and inclusion.</p>
+  <div class="intro-pull">
+    <blockquote>A system can look orderly in a chart and still feel exhausting to the people navigating it.</blockquote>
+  </div>
+  <p class="intro-p">Access asks whether a student is allowed to enter an educational space. Inclusion asks whether that student can participate, learn, belong, and succeed once there. This distinction matters because education systems often rely on the language of services, placement, and compliance — categories that are necessary, but do not always capture lived experience.</p>
+</div>
+
+<!-- ─── FULL-WIDTH FIGURE (Figure 1) ─────────────────────────────────────────── -->
+<div class="fig-band">
+  <figure>
+    <img src="assets/christeen_figs/image1.png" alt="Framework diagram showing the spectrum from Access (entry, enrollment, accommodation plans) to Inclusion (participation, belonging, meaningful daily experience), with annotation of what public data captures and what it misses.">
+    <figcaption><strong>Figure 1:</strong> From Access to Inclusion — What Public Data Can Show, and What It Can Still Miss. Formal metrics capture enrollment and placement. The experience gap lives between the data points. Source: Created by author using Datastam analysis and course research, 2026.</figcaption>
+  </figure>
+</div>
+
+<!-- ─── SECTION 1: Where the Data Story Begins ───────────────────────────────── -->
+<div class="sec-head">
+  <div class="sec-badge">1</div>
+  <div class="sec-title">Where the Data Story Begins</div>
+</div>
+<div class="sec-body">
+  <div class="sec-text">
+    <p>This story is written for educators, school leaders, families, accessibility advocates, and education decision-makers. The audience is intentionally broad because accessibility is not limited to one grade level or one disability services office. It is a core measure of whether education systems are serving the students who are actually in them.</p>
+    <p>National education data make the scale impossible to dismiss. In 2022–23, 7.5 million students ages 3–21 received special education or related services under the Individuals with Disabilities Education Act, representing 15 percent of public school enrollment (National Center for Education Statistics 2024a). Put plainly, disability accessibility is not a niche concern. It is part of the ordinary structure of American education.</p>
+    <p>One reason this topic matters is that educational access is often measured through presence. Is the student enrolled? Is the student placed in a general education classroom? Is an accommodation plan documented? Is the policy posted? These are necessary questions, but they are not sufficient. A student can be counted as included and still encounter barriers that make participation harder than it should be.</p>
+    <p>This is why the guiding question cannot simply be, Do students with disabilities have access? It has to be split into two more precise questions. First, can students with disabilities enter educational spaces? Second, can they fully participate and thrive once they are there? Those are not the same question. The first is about entry. The second is about experience.</p>
+    <p>The access-to-inclusion framework helps explain why a single statistic can be useful without being complete. Public data may show the number of students served under IDEA, the time students spend in general education classrooms, or whether schools report access-related indicators. What those measures may still miss is whether supports are timely, usable, dignified, and meaningful in daily school life.</p>
+  </div>
+</div>
+
+<!-- ─── SECTION 2: What the Datastam Chart Shows ─────────────────────────────── -->
+<div class="sec-head">
+  <div class="sec-badge">2</div>
+  <div class="sec-title">What the Datastam Chart Shows</div>
+</div>
+<div class="sec-body">
+  <div class="sec-2col">
+    <div class="sec-text">
+      <p>Datastam's inclusion-rate analysis reinforces this access-versus-inclusion tension. The chart shows that average inclusion rates increase by school level: 58.86 percent for primary school, 64.16 percent for lower secondary, and 65.86 percent for upper secondary (Datastam.ai 2026). At first glance, that trend suggests progress. Students with disabilities appear to be included at higher rates as they move through the education system.</p>
+      <p>But the chart also raises the deeper question this article is built around: does a higher inclusion rate mean students are fully participating, or does it only tell us where they are placed? The data is valuable because it shows a measurable pattern. It can help educators and decision-makers notice that inclusion rates differ by school level and that reported inclusion appears to increase as students progress. At the same time, the chart cannot tell us whether classroom materials are accessible, whether accommodations are implemented consistently, whether students feel stigmatized, or whether participation is meaningful.</p>
+      <p>That limitation does not weaken the chart. It clarifies how the chart should be used. The purpose of the visualization is not to prove that inclusion is solved. It is to show where formal inclusion can be seen, and then to ask what formal inclusion may still conceal.</p>
+    </div>
+    <div class="fig-col">
+      <figure>
+        <img src="assets/christeen_figs/image2.png" alt="Bar chart showing average inclusion rates by school level: primary at 58.86%, lower secondary at 64.16%, upper secondary at 65.86%.">
+        <figcaption><strong>Figure 2:</strong> Average Inclusion Rate for Students with Disabilities by School Level. Rates rise from primary (58.86%) to lower secondary (64.16%) to upper secondary (65.86%) — but placement data alone cannot confirm whether students are fully participating. Source: Datastam.ai, "Inclusion Rate by Level," 2026.</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SECTION 3: Why Numbers Alone Do Not Capture Friction ─────────────────── -->
+<div class="sec-head">
+  <div class="sec-badge">3</div>
+  <div class="sec-title">Why Numbers Alone Do Not Capture Friction</div>
+</div>
+<div class="sec-body">
+  <div class="sec-text">
+    <p>Data is powerful because it can reveal scale. It can show that disability is not marginal. It can show where patterns appear and where systems need attention. But numbers are less effective at capturing friction: the repeated, ordinary barriers that make school harder than it needs to be for disabled students.</p>
+    <div class="pull-block">
+      <p>Friction is the confusing portal. The inaccessible PDF. The video without accurate captions. The teacher who has not been told how to implement an accommodation.</p>
+    </div>
+    <p>Friction is the confusing portal. The inaccessible PDF. The video without accurate captions. The teacher who has not been told how to implement an accommodation. The student who waits for enlarged materials and receives them after the test. The learning platform update that breaks a screen reader workflow. Each moment may look small from the outside. Together, they shape whether a student experiences school as a place designed with them in mind.</p>
+    <p>The same tension appears in school civil rights data. The U.S. Department of Education's Civil Rights Data Collection gathers information about students' equal access to educational opportunities and barriers to opportunity from early childhood through grade 12 (U.S. Department of Education, Office for Civil Rights 2024). This kind of public reporting matters because it moves accessibility from private anecdote into public accountability. Still, the existence of a reporting category does not guarantee that the human experience behind the category is fully visible.</p>
+  </div>
+</div>
+
+<!-- ─── SECTION 4: The Compliance Trap ───────────────────────────────────────── -->
+<div class="sec-head">
+  <div class="sec-badge">4</div>
+  <div class="sec-title">The Compliance Trap</div>
+</div>
+<div class="sec-body">
+  <div class="sec-2col">
+    <div class="sec-text">
+      <p>Compliance matters. Legal protections matter. Documentation matters. Schools should be accountable for meeting disability rights requirements. But compliance is the floor, not the ceiling. A compliance-only mindset can narrow the question to: What are we required to provide? An inclusion mindset asks: What does the student need in order to participate with dignity?</p>
+      <p>Those two questions can lead to different systems. In a compliance-centered system, support may exist, but only after students or families identify the need, gather documentation, submit paperwork, wait for approval, notify educators, and follow up when support is not implemented. In an inclusion-centered system, many barriers are reduced before the student has to ask. Course materials are accessible by default. Videos are captioned. Documents are readable. Instructions are clear. Technology is tested with assistive tools. Flexibility is designed into the learning environment.</p>
+      <p>This does not eliminate the need for individualized accommodations. Some students will always need specific supports. But universal and inclusive design reduce the number of barriers that have to become individual battles.</p>
+      <p>Figure 3 shows why access must be understood as a journey rather than a single event. Barriers can appear during enrollment, course access, materials, assignments, participation, assessment, and follow-up. If schools only measure whether support exists somewhere in the system, they may miss the points where students actually lose time, confidence, privacy, or opportunity.</p>
+    </div>
+    <div class="fig-col">
+      <figure>
+        <img src="assets/christeen_figs/image3.png" alt="Journey map showing friction points across the student experience: enrollment, course access, materials, assignments, participation, assessment, and follow-up, each with example barriers annotated.">
+        <figcaption><strong>Figure 3:</strong> Where Barriers Hide — Friction Points in the Student Journey. Barriers can appear at every stage — enrollment, materials, participation, assessment — not only at the point of formal accommodation. Source: Created by author using Datastam analysis, course research, and accessibility best practices, 2026.</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SECTION 5: What Educators Can Do ─────────────────────────────────────── -->
+<div class="sec-head">
+  <div class="sec-badge">5</div>
+  <div class="sec-title">What Educators Can Do with This Story</div>
+</div>
+<div class="sec-body-full">
+  <p>Educators are central to this data story because accessibility does not only happen in policy offices. It happens in syllabi, slides, learning management systems, classroom discussions, assignment design, grading timelines, and everyday communication. A student's experience can change dramatically based on whether accessibility is treated as a burden or as part of good teaching.</p>
+  <p>This is especially important as more learning takes place through digital materials and data visualizations. Research on inclusive data visualization argues that people with disabilities can have difficulty creating and interacting with visualizations when existing tools are not designed accessibly, making visualization access an equity issue (Lee et al. 2021). For education, that means charts, dashboards, digital assignments, infographics, and online platforms should not be treated as neutral simply because they are available. If the visual language of education is inaccessible, then the lesson itself becomes inaccessible.</p>
+  <p>For educators, the practical recommendation is straightforward: design for access before a student has to request rescue. Use accessible document structures. Caption videos. Avoid relying on color alone to communicate meaning. Give clear instructions. Build flexibility into assignments where possible. Check whether digital materials work with assistive technology. These practices support disabled students, but they also help multilingual learners, caregivers, working students, students with temporary injuries, and students navigating stress or illness.</p>
+</div>
+
+<!-- ─── SECTION 6: Data Limitations and Ethical Responsibility ───────────────── -->
+<div class="sec-head">
+  <div class="sec-badge">6</div>
+  <div class="sec-title">Data Limitations and Ethical Responsibility</div>
+</div>
+<div class="sec-body-full">
+  <p>This story also has to be honest about what the data cannot fully show. Disability-related education data is shaped by definitions, reporting practices, disclosure patterns, and institutional processes. Some students are counted because they have formal documentation. Others may have disabilities but never disclose them. Some students may need support but avoid requesting accommodations because of stigma, confusion, cost, or previous negative experiences.</p>
+  <p>That means reported disability data may understate actual need. The absence of a student from a disability dataset does not necessarily mean the absence of disability. It may mean the student was never identified, never disclosed, never registered, or never reached the point where asking for help felt possible.</p>
+  <p>A careless story might say, The data shows how many students need accessibility support. A more responsible story says, The data shows how many students are visible within this reporting system, while acknowledging that some needs may remain unreported. That difference is not just academic. It changes how decision-makers understand responsibility.</p>
+</div>
+
+<!-- ─── SECTION 7: From Access to Inclusion ──────────────────────────────────── -->
+<div class="sec-head">
+  <div class="sec-badge">7</div>
+  <div class="sec-title">From Access to Inclusion</div>
+</div>
+<div class="sec-body-full">
+  <p>The strongest conclusion from this story is not that schools need to care about accessibility because the law requires it, although they do. The stronger conclusion is that accessibility is one of the ways education proves whether it understands its own students.</p>
+  <p>Students with disabilities are already in classrooms, online programs, career pathways, and postsecondary institutions. The question is not whether education systems will serve disabled students. They already are. The question is whether they will serve them well.</p>
+  <p>Moving from access to inclusion requires a shift in what schools measure, what educators design, and what leaders value. Institutions should continue tracking formal access and accommodation data, but they should also look for evidence of friction. How long does support take? How clear is the process? How many students abandon a request? How often are materials inaccessible? How many barriers could be prevented through better design?</p>
+  <div class="pull-block" style="max-width:720px;">
+    <p>Access lets students enter the room. Inclusion asks whether the room was ready for them. And if the data story stops at the doorway, it has not told the full truth.</p>
+  </div>
+</div>
+
+<!-- ─── AUTHOR'S PROCESS NOTE ─────────────────────────────────────────────────── -->
+<aside class="process-aside">
+  <div class="process-aside-label">Author's Process Note</div>
+  <p>This article was developed through Datastam data exploration, course-based data storytelling practices, public source review, and AI-supported drafting. Datastam was used to identify a measurable inclusion-rate pattern and support the development of visual evidence. AI tools were used to help organize ideas, test wording, refine structure, and clarify the distinction between access, accommodation, usability, and inclusion. Final interpretation, ethical framing, audience decisions, and narrative emphasis were shaped through human review and revision.</p>
+</aside>
+
+<!-- ─── BOTTOM BANNER IMAGE — swap src here to change closing photo ─── -->
+<img class="bottom-banner" src="assets/christeen_bottom_banner.jpeg" alt="Disability and education — closing visual">
+
+<!-- ─── FOOTER / CITATIONS ─────────────────────────────────────────────────────── -->
+<footer class="article-footer">
+  <div class="footer-cite-label">References</div>
+  <p>Datastam.ai. 2026. "Inclusion Rate by Level." Report generated from Datastam.ai.</p>
+  <p>Lee, Bongshin, Arjun Srinivasan, John Stasko, Petra Isenberg, and Sheelagh Carpendale. 2021. "Inclusive Data Visualization for People with Disabilities." <em>Interactions</em> 28 (3). https://dl.acm.org/doi/full/10.1145/3546195.</p>
+  <p>National Center for Education Statistics. 2024a. "Students With Disabilities." <em>Condition of Education.</em> U.S. Department of Education, Institute of Education Sciences. https://nces.ed.gov/programs/coe/indicator/cgg/students-with-disabilities.</p>
+  <p>National Center for Education Statistics. 2024b. "Students with Disabilities, Inclusion of." <em>Fast Facts.</em> U.S. Department of Education, Institute of Education Sciences. https://nces.ed.gov/fastfacts/display.asp?id=59.</p>
+  <p>U.S. Department of Education, Office for Civil Rights. 2024. "Civil Rights Data Collection." https://civilrightsdata.ed.gov/.</p>
+  <p>U.S. Access Board. n.d. "Information and Communication Technology." Accessed June 4, 2026. https://www.access-board.gov/ict.html.</p>
+  <p class="footer-course">Leadership &amp; Data Storytelling &nbsp;&middot;&nbsp; Riipen / Datastam &nbsp;&middot;&nbsp; 2026</p>
+</footer>
+
+</body>
+</html>

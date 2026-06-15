@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accessibility Went From Optional to Essential — Tahlia D. James</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --coral:       #e8685a;
+    --coral-mid:   #c45540;
+    --coral-light: #f7eeeb;
+    --dark:        #1c1c2e;
+    --charcoal:    #2e2e3a;
+    --body-text:   #3d3d4a;
+    --muted:       #8a8a99;
+    --bg:          #ffffff;
+    --fig-bg:      #f5f0ee;
+    --border:      #e5dedd;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--body-text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  img { display: block; max-width: 100%; }
+
+  /* ══════════════════════════════════
+     MASTHEAD
+  ══════════════════════════════════ */
+  .site-masthead {
+    position: sticky;
+    top: 0;
+    z-index: 300;
+    background: var(--charcoal);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 48px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .site-masthead .mast-badge {
+    background: var(--coral);
+    color: #fff;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .site-masthead .mast-rule {
+    width: 1px;
+    height: 18px;
+    background: rgba(255,255,255,0.25);
+  }
+  .site-masthead .mast-wordmark { flex: 1; }
+  .site-masthead .mast-sub {
+    font-size: 10px;
+    opacity: 0.55;
+    letter-spacing: 0.08em;
+  }
+
+  /* ══════════════════════════════════
+     SECTION 1 — HERO
+  ══════════════════════════════════ */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 58fr 42fr;
+    min-height: 540px;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    padding: 48px 56px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0;
+  }
+
+  .hero-right {
+    overflow: hidden;
+    min-height: 540px;
+  }
+  .hero-right img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  /* Headline */
+  .hero-hed {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    line-height: 0.92;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .hed-sm {
+    display: block;
+    font-size: 18px;
+    letter-spacing: 0.12em;
+    color: var(--charcoal);
+    margin-bottom: 6px;
+  }
+  .hed-md {
+    display: block;
+    font-size: 26px;
+    letter-spacing: 0.08em;
+    color: var(--charcoal);
+    margin-bottom: 4px;
+  }
+  .hed-coral {
+    display: block;
+    font-size: 46px;
+    letter-spacing: 0.04em;
+    color: var(--coral);
+    margin-bottom: 2px;
+  }
+  .hed-xl {
+    display: block;
+    font-size: 70px;
+    letter-spacing: 0.01em;
+    color: var(--charcoal);
+  }
+
+  .hero-tagline {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.65;
+    max-width: 480px;
+    margin: 14px 0 18px;
+  }
+
+  .author-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .author-photo {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 2.5px solid var(--coral);
+  }
+  .author-name {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--charcoal);
+    display: block;
+  }
+  .author-meta {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--muted);
+    display: block;
+  }
+
+  /* 3-column body */
+  .intro-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 36px;
+    padding: 44px 56px;
+    border-top: 2px solid var(--border);
+    background: #fff;
+  }
+
+  .intro-cols p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--body-text);
+  }
+  .intro-cols p + p { margin-top: 14px; }
+
+  .dropcap::first-letter {
+    float: left;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 68px;
+    line-height: 0.82;
+    margin-right: 7px;
+    margin-top: 2px;
+    color: var(--coral);
+  }
+
+  .pullquote-inline {
+    padding: 0 24px;
+    border-left: 3px solid var(--coral);
+    border-right: 3px solid var(--coral);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+  }
+  .pullquote-inline .open-q {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 40px;
+    line-height: 0.7;
+    color: var(--coral);
+    display: block;
+  }
+  .pullquote-inline .close-q {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 40px;
+    line-height: 1.2;
+    color: var(--coral);
+    display: block;
+    text-align: right;
+  }
+  .pullquote-inline blockquote {
+    font-family: 'Inter', sans-serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--charcoal);
+    margin: 0;
+  }
+  .pullquote-inline cite {
+    font-size: 11.5px;
+    font-style: normal;
+    color: var(--muted);
+    font-weight: 500;
+    display: block;
+  }
+
+  /* Figure 1 — full-width image panel */
+  .fig1-wrap {
+    background: var(--fig-bg);
+    overflow: hidden;
+    padding: 0;
+  }
+  .fig1-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* ══════════════════════════════════
+     SECTION HEADER BAR
+  ══════════════════════════════════ */
+  .sec-head {
+    background: var(--charcoal);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 56px;
+  }
+  .sec-badge {
+    background: var(--coral);
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .sec-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ══════════════════════════════════
+     SECTION BODIES
+  ══════════════════════════════════ */
+  .sec-body {
+    padding: 44px 56px;
+    background: #fff;
+  }
+
+  .sec-illust {
+    width: 100%;
+    max-height: 360px;
+    object-fit: cover;
+    margin-bottom: 36px;
+    border-radius: 3px;
+  }
+
+  .two-col-text {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 36px;
+  }
+  .two-col-text p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--body-text);
+  }
+  .two-col-text p + p { margin-top: 14px; }
+
+  .fig-full {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin-top: 8px;
+  }
+
+  /* Figure source line */
+  .fig-source {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .fig-source .fig-source-brand {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Pull-quote block */
+  .pullquote-block {
+    background: #f7eeeb;
+    border-left: 4px solid var(--coral);
+    padding: 18px 22px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .pullquote-block p {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--charcoal);
+    margin: 0;
+  }
+  .pullquote-block cite {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    font-style: normal;
+    font-weight: 400;
+  }
+
+  /* Section 3 — text + figure two-column grid */
+  .text-figure-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 44px;
+    margin-bottom: 36px;
+  }
+  .text-figure-grid .text-col p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--body-text);
+  }
+  .text-figure-grid .text-col p + p { margin-top: 14px; }
+  .text-figure-grid .figure-col img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+  }
+
+  /* ══════════════════════════════════
+     CLOSING + REFERENCES
+  ══════════════════════════════════ */
+  .closing-photo {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+  /* Limitations + Methodology dark block */
+  .lim-meth {
+    background: var(--charcoal);
+    color: rgba(255,255,255,0.75);
+    padding: 44px 56px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 44px;
+  }
+  .lim-meth h4 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+  .lim-meth p {
+    font-size: 12.5px;
+    line-height: 1.68;
+    color: rgba(255,255,255,0.65);
+  }
+  .lim-meth p + p { margin-top: 10px; }
+
+  /* Author bio */
+  .author-bio {
+    background: var(--charcoal);
+    color: rgba(255,255,255,0.75);
+    padding: 28px 56px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 13px;
+    line-height: 1.72;
+  }
+
+  .references {
+    background: var(--charcoal);
+    color: rgba(255,255,255,0.7);
+    padding: 44px 48px;
+  }
+  .references h4 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 20px;
+  }
+  .references ol {
+    padding-left: 22px;
+  }
+  .references li {
+    font-size: 12.5px;
+    line-height: 1.65;
+    margin-bottom: 8px;
+    color: rgba(255,255,255,0.6);
+  }
+  .references li em { font-style: italic; }
+
+  /* Closing credits */
+  .closing-credits {
+    background: var(--dark);
+    color: rgba(255,255,255,0.45);
+    padding: 24px 56px 0 56px;
+    font-size: 11px;
+    line-height: 1.7;
+  }
+  .closing-credits p {
+    margin-bottom: 8px;
+  }
+  .closing-credits p.credit-line {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    font-size: 10px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+  }
+
+  .page-footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.35);
+    text-align: center;
+    padding: 18px 40px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* ── Unified article footer ── */
+  .article-footer { background: var(--charcoal); padding: 36px 56px; }
+  .article-footer .footer-cite-label { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--coral); margin-bottom: 12px; }
+  .article-footer p { font-family: 'Inter', sans-serif; font-size: 12px; color: rgba(255,255,255,0.45); line-height: 1.75; margin: 0 0 6px; }
+  .article-footer p:last-child { margin-bottom: 0; }
+  .article-footer .footer-course { color: rgba(255,255,255,0.28); margin-top: 16px; font-size: 11px; }
+
+  /* ── SHARED SERIES NAV ── */
+  .team-pill-nav {
+    background: var(--dark);
+    padding: 0 48px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    position: sticky;
+    top: 46px;
+    z-index: 299;
+  }
+  .team-pill-nav .pill-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    margin-right: 4px;
+  }
+  .team-pill-nav a.pill {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .team-pill-nav a.pill.active {
+    background: var(--coral);
+    color: #fff;
+  }
+  .team-pill-nav a.pill.inactive {
+    background: rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.65);
+  }
+  .team-pill-nav a.pill.inactive:hover {
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+  }
+  .download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    padding: 10px 20px;
+    background: var(--coral);
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background 0.15s;
+  }
+  .download-btn:hover { background: #d4574a; }
+  .download-btn svg { flex-shrink: 0; }
+</style>
+</head>
+<body>
+
+<!-- ─── STICKY MASTHEAD ─── -->
+<header class="site-masthead" id="masthead">
+  <span class="mast-badge" id="mast-num">D</span>
+  <span class="mast-rule"></span>
+  <span class="mast-wordmark">DISABILITY &amp; SOCIETY</span>
+  <span class="mast-rule"></span>
+  <span class="mast-sub" id="mast-label">RIIPEN &times; DATASTAM &nbsp;&middot;&nbsp; LEADERSHIP 2026</span>
+</header>
+
+<!-- ─── SERIES PILL NAV ─── -->
+<nav class="team-pill-nav">
+  <span class="pill-label">Series:</span>
+  <a href="Christeen_Article_Preview.html" class="pill inactive">Christeen Amburgey</a>
+  <a href="katie-bevilacqua-data-story.html" class="pill inactive">Katie Bevilacqua</a>
+  <a href="Adam_Haner.html" class="pill inactive">Adam Haner</a>
+  <a href="Tahlia James_Accessibility.html" class="pill active">Tahlia James</a>
+  <a href="david-lippman-data-story.html" class="pill inactive">David Lippman</a>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 1 — ACCESSIBILITY IN UX & TECHNOLOGY
+══════════════════════════════════════════════════════ -->
+<section id="sec1">
+
+  <!-- 2-COLUMN HERO -->
+  <div class="hero-grid">
+    <div class="hero-left">
+      <h1 class="hero-hed">
+        <span class="hed-sm">ACCESSIBILITY</span>
+        <span class="hed-md">WENT FROM</span>
+        <span class="hed-coral">OPTIONAL TO</span>
+        <span class="hed-xl">ESSENTIAL</span>
+      </h1>
+      <p class="hero-tagline">How data reveals the growing urgency of digital accessibility — and why it matters for users, designers, and the workforce of tomorrow.</p>
+      <div class="author-row">
+        <img class="author-photo" src="assets/tahlia_photos/Tahlia James_Accessibility (2).jpeg" alt="Tahlia D. James">
+        <div>
+          <span class="author-name">By Tahlia D. James</span>
+          <span class="author-meta">Data Analysis &nbsp;|&nbsp; Leadership Program 2025 &nbsp;|&nbsp; Riipen &times; Datastam</span>
+        </div>
+      </div>
+      <a class="download-btn" href="../../Team Files/Tahlia James_Accessibility.pdf" download>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M7 1v8M4 6l3 3 3-3M2 11h10" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Download PDF
+      </a>
+    </div>
+    <div class="hero-right">
+      <img src="assets/tahlia_photos/Tahlia James_Accessibility (1).jpeg" alt="Accessibility is good design for everyone — desk with sign, mug, and laptop">
+    </div>
+  </div>
+
+  <!-- 3-COLUMN BODY INTRO -->
+  <div class="intro-cols">
+    <div>
+      <p class="dropcap">More than one billion people worldwide live with some form of disability, and yet the digital spaces they depend on — websites, applications, and platforms — remain largely inaccessible. In 2025, the WebAIM Million Report found that 95% of the top one million homepages contained detectable WCAG accessibility failures. That is not a statistical outlier. It is the baseline.</p>
+      <p>Accessibility is not a niche concern or a regulatory checkbox. It shapes how people learn, work, shop, and connect. When digital interfaces fail to accommodate users with visual, auditory, cognitive, or motor disabilities, they don't just inconvenience — they exclude. And exclusion at scale has consequences that are both human and economic.</p>
+    </div>
+    <div class="pullquote-inline">
+      <span class="open-q">&ldquo;</span>
+      <blockquote>For me, accessibility is more than a design principle &mdash; it&rsquo;s a commitment to ensuring everyone has equal access to the digital world.</blockquote>
+      <span class="close-q">&rdquo;</span>
+    </div>
+    <div>
+      <p>For users with disabilities, the Americans with Disabilities Act (ADA) and the Web Content Accessibility Guidelines (WCAG) represent two pillars of digital inclusion. WCAG sets technical standards — from color contrast ratios to keyboard navigation — while the ADA increasingly extends civil rights protections to digital spaces through expanding legal precedent.</p>
+      <p>Together, they define what accessible means in practice. But the data shows that implementation still falls dramatically short of what these frameworks require, and what users deserve.</p>
+    </div>
+  </div>
+
+  <!-- FIGURE 1 — Full panoramic image (95% donut chart, labels embedded in image) -->
+  <div class="fig1-wrap">
+    <img src="assets/tahlia_photos/Tahlia James_Accessibility (4).jpeg" alt="Figure 1: 95% of homepages contain detectable WCAG accessibility failures — donut chart, WebAIM Million Report 2025">
+  </div>
+
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 2 — DATA BEHIND THE FRUSTRATION
+══════════════════════════════════════════════════════ -->
+<section id="sec2">
+
+  <div class="sec-head">
+    <span class="sec-badge">2</span>
+    <h2 class="sec-title">Data Behind the Frustration</h2>
+  </div>
+
+  <div class="sec-body">
+    <!-- Phone/accessibility audit illustration -->
+    <img class="sec-illust" src="assets/tahlia_photos/Tahlia James_Accessibility (3).jpeg" alt="Illustration: Low color contrast, missing captions, and common digital accessibility failures on mobile">
+
+    <div class="two-col-text">
+      <div>
+        <p>Analysis of accessibility validation and compliance datasets explored through Datastam reveals that accessibility failures are not random — they cluster around a consistent, recurring set of problems. Missing alternative text, low color contrast, navigation failures, inaccessible forms, and missing captions together account for the majority of reported barriers across websites and mobile applications.</p>
+        <p>These issues are not technically complex to fix. They persist because, without structured accountability in design and development workflows, they remain invisible to the teams producing them — and invisible barriers are the ones that never get addressed.</p>
+      </div>
+      <div>
+        <p>The most common failure — missing alternative text — affects 60% of pages and renders entire categories of content meaningless to screen reader users. Low color contrast, impacting 46% of pages, makes text illegible for users with low vision or color blindness. Navigation failures (34%) prevent users who rely on keyboards or assistive technology from moving through a site at all.</p>
+        <p>The data doesn&rsquo;t just reveal a compliance gap — it reveals a design culture gap that shapes who fully participates in the digital economy and who is structurally excluded from it.</p>
+      </div>
+    </div>
+
+    <!-- FIGURE 2 — Full image (bar chart) -->
+    <img class="fig-full" src="assets/tahlia_photos/Tahlia James_Accessibility (5).jpeg" alt="Figure 2: The most common accessibility barriers identified through Datastam — horizontal bar chart showing missing alt text 60%, low color contrast 46%, navigation failures 34%, inaccessible forms 26%, missing captions 24%">
+    <p class="fig-source">
+      <span>Source: Accessibility validation and compliance datasets explored through Datastam, supported by WebAIM Million Report findings.</span>
+      <span class="fig-source-brand">Datastam</span>
+    </p>
+
+    <!-- Accessibility ecosystem illustration — transition visual -->
+    <img class="sec-illust" style="margin-top:40px;margin-bottom:0;" src="assets/tahlia_photos/Tahlia James_Accessibility (6).jpeg" alt="Illustration: Accessibility ecosystem — closed captions, keyboard, screen reader, assistive technology, laptop and mobile devices">
+  </div>
+
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 3 — ACCESSIBILITY IS BECOMING A CAREER ADVANTAGE
+══════════════════════════════════════════════════════ -->
+<section id="sec3">
+
+  <div class="sec-head">
+    <span class="sec-badge">3</span>
+    <h2 class="sec-title">Accessibility Is Becoming a Career Advantage</h2>
+  </div>
+
+  <div class="sec-body">
+    <div class="text-figure-grid">
+      <div class="text-col">
+        <p>Accessibility expertise has evolved from a niche specialty into a valued competency across UX design, software engineering, and product leadership. As organizations face increasing regulatory pressure, litigation risk, and consumer expectations around inclusion, demand for professionals who understand and can implement accessibility standards is accelerating sharply.</p>
+        <div class="pullquote-block">
+          <p>&ldquo;The demand for accessibility expertise is growing faster than the available talent pipeline.&rdquo;</p>
+          <cite>— Onward Accessibility Salary Guide (2026)</cite>
+        </div>
+        <p>The data reflects this clearly: accessibility-focused salaries grew between 22% and 27% from 2022 to 2024 — outpacing compensation growth in many adjacent roles. Accessibility Specialists, Engineers, and Directors are among the fastest-growing digital roles by both headcount and compensation, and the field shows no sign of plateauing.</p>
+        <p>For UX designers, embedding accessibility into their practice is rapidly becoming a baseline professional expectation, not an optional specialization. Organizations are building teams that can bridge the gap between compliance frameworks and user-centered design at scale — and they are paying accordingly for that capability.</p>
+        <p>The career opportunity isn&rsquo;t marginal — it is structural. Legal and regulatory mandates create a durable floor of demand that pure market dynamics cannot easily erode, making accessibility-focused careers among the more defensible options in the technology sector over the coming decade.</p>
+      </div>
+      <div class="figure-col">
+        <img src="assets/tahlia_photos/Tahlia James_Accessibility (7).jpeg" alt="Figure 3: Accessibility salary growth by role 2022–2024 — Accessibility Specialist +22.6%, Engineer +26.4%, Director +26.0%, UX Designer +23.8%">
+      </div>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 4 — THE FUTURE OF ACCESSIBILITY
+══════════════════════════════════════════════════════ -->
+<section id="sec4">
+
+  <div class="sec-head">
+    <span class="sec-badge">4</span>
+    <h2 class="sec-title">The Future of Accessibility</h2>
+  </div>
+
+  <div class="sec-body">
+    <img class="sec-illust" src="assets/tahlia_photos/Tahlia James_Accessibility (8).jpeg" alt="Illustration: From inaccessible (frustrated user at laptop with error warnings) to accessible digital experience (captions, keyboard, checklists)">
+
+    <div class="two-col-text">
+      <div>
+        <p>The trajectory is clear: accessibility is moving from an afterthought to a foundational practice in digital design and development. Several forces are converging to drive this shift. Legal precedent continues to expand — courts have consistently upheld the application of the ADA to digital environments, and litigation against non-compliant organizations has grown substantially. Regulatory frameworks in the European Union through the European Accessibility Act are establishing minimum standards with enforcement mechanisms that go beyond the voluntary compliance model that has characterized the field to date.</p>
+        <p>Assistive technology adoption has grown, making the user population more visible and more organized as an advocacy community. And AI-powered tools are beginning to make accessibility auditing, remediation, and real-time adaptation more scalable than ever — reducing the marginal cost of compliance and opening new possibilities for personalized accessible experiences.</p>
+      </div>
+      <div>
+        <p>But data also shows that awareness alone is insufficient. Despite years of publication of the WebAIM Million Report highlighting the same recurring failures, the overall rate of inaccessible pages has not substantially improved. The gap between knowing what accessibility requires and consistently building for it reflects a deeper organizational challenge — one that demands not just technical skills, but leadership, advocacy, and systemic change in how digital products are planned, resourced, and reviewed.</p>
+        <p>Accessibility is no longer optional. It is essential — and the professionals who make it their work are building something that genuinely matters. For those entering this space, the tools, frameworks, standards, and career pathways have never been more developed, better funded, or more in demand. The question is no longer whether to act. The question is how quickly.</p>
+      </div>
+    </div>
+
+    <!-- FIGURE 4 — Full image (flow diagram) -->
+    <img class="fig-full" src="assets/tahlia_photos/Tahlia James_Accessibility (9).jpeg" alt="Figure 4: Why accessibility demand is increasing — 5-step flow: User Frustration → Accessibility Failures → Legal & Business Pressure → Increased Accessibility Investment → Hiring Growth">
+  </div>
+
+  <!-- CLOSING PHOTO -->
+  <img class="closing-photo" src="assets/tahlia_photos/Tahlia James_Accessibility (10).jpeg" alt="Books — Inclusive Design, Web Accessibility, Designing for Everyone — desk scene with note: accessibility = opportunity">
+
+</section>
+
+
+<!-- ─── LIMITATIONS + METHODOLOGY ─── -->
+<div class="lim-meth">
+  <div>
+    <h4>Limitations</h4>
+    <p>The dataset was collected from multiple sources and represents accessible proxy data for broader accessibility trends. It cannot directly assess the lived user experience of individuals with disabilities.</p>
+    <p>Accuracy limitations apply to all third-party data sources cited. Individual accessibility barriers may vary significantly by platform, industry, and organizational context.</p>
+    <p>This analysis cannot identify every accessibility outcome or account for accessibility improvements that may not be captured in public-facing audit datasets.</p>
+  </div>
+  <div>
+    <h4>Methodology</h4>
+    <p>This analysis draws on accessibility validation and compliance databases, including findings from the WebAIM Million Report (2025) and employer partner datasets explored through Datastam.</p>
+    <p>Salary and labor market data was sourced from the Onward Accessibility Digital Accessibility Salary Guide (2026). Visualizations, interpretations, and conclusions were developed through research synthesis.</p>
+    <p>Infographic designs are the author's original work. Supporting illustrations were generated using Adobe Firefly and edited by the author for inclusion in this article.</p>
+  </div>
+</div>
+
+<!-- ─── AUTHOR BIO ─── -->
+<div class="author-bio">
+  Tahlia D. James is a UX strategist and accessibility advocate pursuing a Master of Communication Management with a concentration in UX Strategy at the University of Denver. As a web designer and researcher, her work focuses on creating digital experiences that are accessible, user-centered, and compliant with WCAG and ADA standards.
+</div>
+
+<div class="closing-credits">
+  <p>Article written and designed by Tahlia D. James.</p>
+  <p>Data sources include Datastam, WebAIM, the Onward Accessibility Digital Accessibility Salary Guide, ADA guidance, WCAG resources, and publicly available accessibility datasets.</p>
+  <p>All interpretations and infographic designs were created by the author. Icons used in visualizations were sourced from Adobe Stock and licensed for educational use. Supporting illustrations were generated using Adobe Firefly and edited by the author for use in this article.</p>
+  <p>This article was created as part of the Datastam x University of Denver employer partnership program for C/DMN skills-building project at the University of Denver.</p>
+  <p>For educational and portfolio purposes.</p>
+</div>
+<footer class="article-footer">
+  <div class="footer-cite-label">References</div>
+  <p>WebAIM. (2025). <em>The WebAIM Million: An annual accessibility analysis of the top 1,000,000 home pages.</em> WebAIM.org.</p>
+  <p>Datastam. (2025). <em>Accessibility validation and compliance datasets.</em> Employer partner analysis, Riipen Leadership Program.</p>
+  <p>U.S. Department of Justice. (2024). <em>Americans with Disabilities Act (ADA) requirements: Web accessibility.</em> ADA.gov.</p>
+  <p>World Wide Web Consortium (W3C). (2018). <em>Web Content Accessibility Guidelines (WCAG) 2.1.</em> W3C Recommendation. W3.org.</p>
+  <p>Onward Accessibility. (2026). <em>Digital accessibility salary guide.</em> OnwardAccessibility.com.</p>
+  <p>World Health Organization. (2023). <em>Disability and health: Key facts.</em> WHO.int.</p>
+  <p>European Commission. (2019). <em>European Accessibility Act — Directive (EU) 2019/882.</em> European Parliament and Council.</p>
+  <p class="footer-course">Leadership &amp; Data Storytelling &nbsp;&middot;&nbsp; Riipen / Datastam &nbsp;&middot;&nbsp; 2026 &nbsp;&middot;&nbsp; &copy; Tahlia D. James</p>
+</footer>
+
+
+<!-- ─── DYNAMIC MASTHEAD ─── -->
+<script>
+  const SECTIONS = [
+    { el: document.getElementById('sec1'), label: 'Accessibility in UX & Technology · Tahlia D. James' },
+    { el: document.getElementById('sec2'), label: 'Data Behind the Frustration · Tahlia D. James' },
+    { el: document.getElementById('sec3'), label: 'Accessibility Is Becoming a Career Advantage · Tahlia D. James' },
+    { el: document.getElementById('sec4'), label: 'The Future of Accessibility · Tahlia D. James' },
+  ];
+  const mastLabel = document.getElementById('mast-label');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const s = SECTIONS.find(x => x.el === e.target);
+        if (s) { mastLabel.textContent = s.label; }
+      }
+    });
+  }, { threshold: 0.15 });
+  SECTIONS.forEach(s => { if (s.el) io.observe(s.el); });
+</script>
+
+</body>
+</html>
